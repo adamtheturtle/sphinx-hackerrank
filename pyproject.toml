@@ -78,7 +78,7 @@ dev = [
     "snapper-fmt==0.11.10",
     "sphinx-lint==1.0.2",
     "sphinx-section-include==2026.11.2.5",
-    "sphinx-toolbox==4.3.1",
+    "sphinx-toolbox==4.4.0",
     "strict-kwargs==2026.11.14",
     "towncrier==26.9.0",
     "ty==0.0.112",
