@@ -166,7 +166,8 @@ class HackerRankDomain(Domain):
         )
 
     @override
-    def resolve_any_xref(
+    # Sphinx's cross-reference API uses tuple results.
+    def resolve_any_xref(  # noqa: NTR001
         self,
         env: BuildEnvironment,
         fromdocname: str,
