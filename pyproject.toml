@@ -80,7 +80,7 @@ dev = [
     "sphinx-lint==1.0.2",
     "sphinx-section-include==2026.11.2.5",
     "sphinx-toolbox==4.4.0",
-    "strict-kwargs==2026.11.14",
+    "strict-kwargs==2026.12.6",
     "towncrier==26.9.0",
     "ty==0.0.115",
     "types-docutils==0.23.0.20261122",
@@ -478,6 +478,15 @@ private_only = true
 per_file_enforcement."tests/**" = "all"
 
 [tool.strict_kwargs]
+# Existing callable contracts retained during the KW003 rollout.
+ignore_definitions = [
+    "src.sphinx_hackerrank._add_static_path",
+    "src.sphinx_hackerrank.exports.export_inventory",
+    "src.sphinx_hackerrank.exports.native_export_containers",
+    "src.sphinx_hackerrank.setup",
+    "src.sphinx_hackerrank.writer.depart_export",
+    "src.sphinx_hackerrank.writer.visit_export",
+]
 # Path methods are positional-only on Python 3.12; dirname is on 3.15.
 ignore_names = [
     "pathlib.Path.relative_to",
