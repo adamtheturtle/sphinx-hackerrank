@@ -51,6 +51,30 @@ def test_node_copies_preserve_metadata() -> None:
     assert copied["classes"] == ["hr-interviewer-guideline"]
 
 
+def test_unqualified_reference_resolves_in_standard_domain(
+    *,
+    make_app: Callable[..., SphinxTestApp],
+    tmp_path: Path,
+) -> None:
+    """The export domain leaves reference resolution to content domains."""
+    source = tmp_path / "source"
+    write_sources(
+        source=source,
+        files={
+            "index.rst": "Index\n=====\n\nSee :any:`linked-section`.\n\n"
+            ".. _linked-section:\n\nLinked section\n--------------\n",
+        },
+    )
+    app = make_app(
+        srcdir=source,
+        buildername="html",
+        confoverrides={"extensions": ["sphinx_hackerrank"]},
+    )
+    app.build()
+    html = (Path(app.outdir) / "index.html").read_text(encoding="utf-8")
+    assert 'href="#linked-section"' in html
+
+
 @pytest.mark.parametrize(
     argnames=("destination", "duplicate", "message"),
     argvalues=[

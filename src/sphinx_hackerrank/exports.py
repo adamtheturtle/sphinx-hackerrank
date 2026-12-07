@@ -4,10 +4,12 @@ from collections.abc import Callable, Mapping, Sequence
 from collections.abc import Set as AbstractSet
 from dataclasses import dataclass
 from pathlib import PurePosixPath
-from typing import Any, ClassVar, TypeGuard, override
+from typing import Any, ClassVar, Never, TypeGuard, override
 
 from docutils import nodes
+from sphinx.addnodes import pending_xref
 from sphinx.application import Sphinx
+from sphinx.builders import Builder
 from sphinx.domains import Domain
 from sphinx.environment import BuildEnvironment
 from sphinx.util.docutils import SphinxDirective
@@ -162,6 +164,19 @@ class HackerRankDomain(Domain):
             for docname in docnames
             if docname in other
         )
+
+    @override
+    def resolve_any_xref(
+        self,
+        env: BuildEnvironment,
+        fromdocname: str,
+        builder: Builder,
+        target: str,
+        node: pending_xref,
+        contnode: nodes.Element,
+    ) -> Never:
+        """Use the standard fallback because this domain has no roles."""
+        raise NotImplementedError
 
     @override
     def check_consistency(self) -> None:
