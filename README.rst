@@ -91,7 +91,7 @@ See the `sample project <https://github.com/adamtheturtle/sphinx-hackerrank/tree
 Manifest metadata in custom directives
 --------------------------------------
 
-Install the `hackerrank-manifests wheel <https://github.com/adamtheturtle/hackerrank-manifests/releases>`_ in the Sphinx environment.
+Install ``sphinx-hackerrank[manifests]`` to add manifest support to the Sphinx environment.
 Enable ``"sphinx_hackerrank.manifests"`` to load a typed manifest index for each build.
 Set ``hackerrank_manifest_root`` relative to the Sphinx configuration directory, or leave it as ``"."``.
 Set ``hackerrank_manifest_source_directory`` relative to that root to locate starter and template declarations.
