@@ -56,7 +56,7 @@ def test_unqualified_reference_resolves_in_standard_domain(
     make_app: Callable[..., SphinxTestApp],
     tmp_path: Path,
 ) -> None:
-    """The export domain leaves reference resolution to content domains."""
+    """Resolve an unqualified reference through the standard domain."""
     source = tmp_path / "source"
     write_sources(
         source=source,
