@@ -481,3 +481,18 @@ hooks = [
     groups = ["lint-pre-commit", "lint-pre-push", "lint-manual"]
   }
 ]
+
+[[repos]]
+repo = "local"
+hooks = [
+  {
+    id = "import-linter",
+    name = "Import Linter",
+    entry = "uv run --locked --group=dev lint-imports --no-cache",
+    language = "system",
+    pass_filenames = false,
+    always_run = true,
+    stages = ["pre-push"],
+    groups = ["lint-pre-push"]
+  }
+]
