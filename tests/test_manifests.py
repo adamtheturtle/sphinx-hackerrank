@@ -19,7 +19,15 @@ def test_manifest_index(
 ) -> None:
     """Resolve paths from the configuration and expose typed metadata."""
     docs = tmp_path / "docs"
-    write_sources(source=docs, files={"index.rst": "Index\n=====\n"})
+    write_sources(
+        source=docs,
+        files={
+            "index.rst": (
+                "Index\n=====\n\nSee :any:`details`.\n\n"
+                ".. _details:\n\nDetails\n-------\n"
+            )
+        },
+    )
     questions = tmp_path / "questions"
     questions.mkdir()
     _ = (questions / "hackerrank-question.yml").write_text(
@@ -45,6 +53,9 @@ def test_manifest_index(
         },
     )
     app.build()
+
+    html = (Path(app.outdir) / "index.html").read_text(encoding="utf-8")
+    assert 'href="#details"' in html
 
     index = manifest_index(env=app.env)
     assert (

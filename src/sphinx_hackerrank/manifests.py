@@ -5,11 +5,14 @@ declarations.
 from collections.abc import Mapping
 from collections.abc import Set as AbstractSet
 from pathlib import Path
-from typing import override
+from typing import Never, override
 
+from docutils import nodes
 from hackerrank_manifests.inspection import ManifestIndex, inspect_manifests
 from hackerrank_manifests.manifests import inside
+from sphinx.addnodes import pending_xref
 from sphinx.application import Sphinx
+from sphinx.builders import Builder
 from sphinx.domains import Domain
 from sphinx.environment import BuildEnvironment
 from sphinx.util.typing import ExtensionMetadata
@@ -28,6 +31,19 @@ class _ManifestDomain(Domain):
         self, docnames: AbstractSet[str], otherdata: Mapping[str, object]
     ) -> None:
         """Keep the index loaded by the main process."""
+
+    @override
+    def resolve_any_xref(
+        self,
+        env: BuildEnvironment,
+        fromdocname: str,
+        builder: Builder,
+        target: str,
+        node: pending_xref,
+        contnode: nodes.Element,
+    ) -> Never:
+        """Leave cross-references to Sphinx's standard domains."""
+        raise NotImplementedError
 
 
 def _load_index(
