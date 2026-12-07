@@ -33,6 +33,7 @@ class _ManifestDomain(Domain):
 def _load_index(
     app: Sphinx, env: BuildEnvironment, _docnames: list[str], /
 ) -> None:
+    """Load the declarations before Sphinx starts reading documents."""
     root_directory: object = app.config["hackerrank_manifest_root"]
     source_directory: object = app.config[
         "hackerrank_manifest_source_directory"
