@@ -33,7 +33,9 @@ def _is_json_array(value: object, /) -> TypeIs[list[object]]:
 
 
 def test_template_results_file_preserves_wire_data(tmp_path: Path) -> None:
-    """Build with the default SDK transport in a process with credentials."""
+    """Build with the default SDK transport in a process with
+    credentials.
+    """
     _ = subprocess.run(  # noqa: S603 - fixed test command
         args=[
             sys.executable,
