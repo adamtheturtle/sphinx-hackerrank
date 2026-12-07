@@ -328,6 +328,7 @@ ignore_names = [
     "check_consistency",
     "compact_lists",
     "contnode",
+    "coverage_modules",
     "default_translator_class",
     "dlpath",
     "download_support",
