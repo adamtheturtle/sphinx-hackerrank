@@ -24,7 +24,7 @@ __all__ = ["GuidelineExportNode"]
 __version__: str = version(distribution_name="sphinx-hackerrank")
 
 
-def _add_static_path(_app: Sphinx, config: Config) -> None:
+def _add_static_path(_app: Sphinx, config: Config, /) -> None:
     """Make the guideline assets available to themed HTML pages."""
     static_paths: object = config["html_static_path"]
     assert is_metadata_sequence(static_paths)
@@ -49,7 +49,7 @@ def _register_config(*, registrar: ConfigRegistrar) -> None:
     registrar.add_config_value("hackerrank_api_operations", [], "html", list)
 
 
-def setup(app: Sphinx) -> ExtensionMetadata:
+def setup(app: Sphinx, /) -> ExtensionMetadata:
     """Register portable HTML export and its scoped styles."""
     _ = app.connect(event="config-inited", callback=_add_static_path)
     app.add_css_file(filename="interviewer_guideline.css")
