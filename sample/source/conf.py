@@ -10,5 +10,3 @@ extensions = [
     "sphinx_toolbox.collapse",
 ]
 project = "Widget exercise"
-
-coverage_modules = ["sphinx_hackerrank"]
