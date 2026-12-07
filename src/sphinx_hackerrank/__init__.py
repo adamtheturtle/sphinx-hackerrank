@@ -32,11 +32,11 @@ class _ConfigRegistrar(Protocol):
         self,
         _name: str,
         _default: object,
-        _rebuild: Literal["html"],
+        _rebuild: Literal["html", "env"],
         _types: type[object] | tuple[type[object], ...],
         /,
     ) -> None:
-        """Register an HTML configuration option."""
+        """Register a Sphinx configuration option."""
         ...
 
 
