@@ -83,7 +83,7 @@ dev = [
     "sphinx-lint==1.0.2",
     "sphinx-section-include==2026.11.2.5",
     "sphinx-toolbox==4.4.0",
-    "strict-kwargs==2026.12.7.post2",
+    "strict-kwargs==2026.12.7.post4",
     "towncrier==26.9.0",
     "ty==0.0.115",
     "types-docutils==0.23.0.20261122",
@@ -487,8 +487,7 @@ private_only = true
 per_file_enforcement."tests/**" = "all"
 
 [tool.strict_kwargs]
-require_keyword_only_dataclasses = true
-require_explicit_parameter_kinds = true
+select = [ "ALL" ]
 definition_paths = [ "src" ]
 # Path methods are positional-only on Python 3.12; dirname is on 3.15.
 ignore_names = [
