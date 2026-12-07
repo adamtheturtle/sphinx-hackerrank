@@ -2312,7 +2312,7 @@ requires-dist = [
     { name = "beautifulsoup4", specifier = ">=4.15.0" },
     { name = "docutils", specifier = ">=0.21.2" },
     { name = "hackerrank", specifier = ">=2026.11.10" },
-    { name = "hackerrank-manifests", marker = "extra == 'manifests'", url = "https://github.com/adamtheturtle/hackerrank-manifests/releases/download/2026.12.7/hackerrank_manifests-2026.12.7-py3-none-any.whl" },
+    { name = "hackerrank-manifests", marker = "extra == 'manifests'", specifier = ">=2026.12.7" },
     { name = "sphinx", specifier = ">=9.1.1,<10" },
 ]
 provides-extras = ["manifests"]
