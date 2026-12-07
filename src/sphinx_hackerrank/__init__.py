@@ -2,12 +2,12 @@
 
 from importlib.metadata import version
 from pathlib import Path
-from typing import Literal, Protocol, runtime_checkable
 
 from sphinx.application import Sphinx
 from sphinx.config import Config
 from sphinx.util.typing import ExtensionMetadata
 
+from sphinx_hackerrank._config import ConfigRegistrar
 from sphinx_hackerrank.builder import HackerRankBuilder
 from sphinx_hackerrank.exports import (
     GuidelineExportDirective,
@@ -24,22 +24,6 @@ __all__ = ["GuidelineExportNode"]
 __version__: str = version(distribution_name="sphinx-hackerrank")
 
 
-@runtime_checkable
-class _ConfigRegistrar(Protocol):
-    """The configuration registration interface used by this extension."""
-
-    def add_config_value(
-        self,
-        _name: str,
-        _default: object,
-        _rebuild: Literal["html", "env"],
-        _types: type[object] | tuple[type[object], ...],
-        /,
-    ) -> None:
-        """Register a Sphinx configuration option."""
-        ...
-
-
 def _add_static_path(_app: Sphinx, config: Config) -> None:
     """Make the guideline assets available to themed HTML pages."""
     static_paths: object = config["html_static_path"]
@@ -50,7 +34,7 @@ def _add_static_path(_app: Sphinx, config: Config) -> None:
     ]
 
 
-def _register_config(*, registrar: _ConfigRegistrar) -> None:
+def _register_config(*, registrar: ConfigRegistrar) -> None:
     """Register settings for rendering and publishing."""
     registrar.add_config_value(
         "hackerrank_source_url", None, "html", (str, type(None))

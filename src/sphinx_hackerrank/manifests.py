@@ -17,7 +17,7 @@ from sphinx.domains import Domain
 from sphinx.environment import BuildEnvironment
 from sphinx.util.typing import ExtensionMetadata
 
-from sphinx_hackerrank import _ConfigRegistrar
+from sphinx_hackerrank._config import ConfigRegistrar
 
 
 class _ManifestDomain(Domain):
@@ -80,7 +80,7 @@ def manifest_index(*, env: BuildEnvironment) -> ManifestIndex:
     return index
 
 
-def _register_config(*, registrar: _ConfigRegistrar) -> None:
+def _register_config(*, registrar: ConfigRegistrar) -> None:
     """Register the paths to the manifest declarations."""
     registrar.add_config_value("hackerrank_manifest_root", ".", "env", str)
     registrar.add_config_value(
