@@ -435,6 +435,7 @@ run.source = [ "src/", "tests" ]
 # These scripts run separately in CI, outside pytest.
 run.omit = [ "tests/wheel_smoke.py" ]
 run.branch = true
+run.patch = [ "subprocess" ]
 report.fail_under = 100
 report.exclude_also = [
     "if TYPE_CHECKING:",
