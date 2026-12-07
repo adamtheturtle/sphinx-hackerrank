@@ -88,6 +88,19 @@ For collapsible sections, enable `sphinx-toolbox.collapse <https://sphinx-toolbo
 To reuse guide sections, enable `sphinx-section-include <https://github.com/adamtheturtle/sphinx-section-include>`_.
 See the `sample project <https://github.com/adamtheturtle/sphinx-hackerrank/tree/main/sample>`_ for both.
 
+Manifest metadata in custom directives
+--------------------------------------
+
+Install ``sphinx-hackerrank[manifests]`` to add manifest support to the Sphinx environment.
+Enable ``"sphinx_hackerrank.manifests"`` to load a typed manifest index for each build.
+Set ``hackerrank_manifest_root`` relative to the Sphinx configuration directory, or leave it as ``"."``.
+Set ``hackerrank_manifest_source_directory`` relative to that root to locate starter and template declarations.
+Set ``hackerrank_manifest_guide_directory`` relative to the same root to include guideline mappings.
+
+Inside a directive, call ``sphinx_hackerrank.manifests.manifest_index(env=self.env)`` to read the index.
+The extension prepares it before Sphinx reads documents, including in parallel builds.
+It reads local declarations without contacting HackerRank.
+
 Migrating from selector exports
 -------------------------------
 

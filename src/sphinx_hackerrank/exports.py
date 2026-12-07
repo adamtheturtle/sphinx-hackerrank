@@ -4,7 +4,7 @@ from collections.abc import Callable, Mapping, Sequence
 from collections.abc import Set as AbstractSet
 from dataclasses import dataclass
 from pathlib import PurePosixPath
-from typing import Any, ClassVar, TypeGuard, override
+from typing import Any, ClassVar, Never, TypeGuard, override
 
 from docutils import nodes
 from sphinx.addnodes import pending_xref
@@ -166,8 +166,7 @@ class HackerRankDomain(Domain):
         )
 
     @override
-    # Sphinx's cross-reference API uses tuple results.
-    def resolve_any_xref(  # noqa: NTR001
+    def resolve_any_xref(
         self,
         env: BuildEnvironment,
         fromdocname: str,
@@ -175,9 +174,9 @@ class HackerRankDomain(Domain):
         target: str,
         node: pending_xref,
         contnode: nodes.Element,
-    ) -> list[tuple[str, nodes.reference]]:
-        """Leave cross-reference resolution to content-bearing domains."""
-        return []
+    ) -> Never:
+        """Use the standard fallback because this domain has no roles."""
+        raise NotImplementedError
 
     @override
     def check_consistency(self) -> None:
