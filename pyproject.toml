@@ -534,6 +534,8 @@ source_modules = [
 forbidden_modules = [
     "sphinx_hackerrank.publisher",
     "hackerrank",
+    "httpx",
+    "httpx2",
 ]
 
 [tool.fixit]
