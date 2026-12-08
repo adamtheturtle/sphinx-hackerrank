@@ -536,3 +536,10 @@ forbidden_modules = [
     "sphinx_hackerrank.publisher",
     "hackerrank",
 ]
+
+[tool.fixit]
+disable = [ "fixit.rules" ]
+enable = [
+    "fixit.rules:NoNamedTuple",
+    "fixit.rules.extra:ExplicitFrozenDataclass",
+]
