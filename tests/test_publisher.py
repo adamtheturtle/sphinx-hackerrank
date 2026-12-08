@@ -94,7 +94,7 @@ def test_template_results_file_preserves_wire_data(
         app.cleanup()
 
 
-@dataclass
+@dataclass(frozen=True)
 class PublishingTransport(Transport):
     """Capture actual SDK writes without a live account."""
 
