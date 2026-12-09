@@ -29,13 +29,10 @@ def _is_json_array(value: object, /) -> TypeIs[list[object]]:
     return isinstance(value, list)
 
 
-def test_template_results_file_preserves_wire_data(
-    *, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
+def test_template_results_file_preserves_wire_data(*, tmp_path: Path) -> None:
     """Build results through the default SDK transport without type
     loss.
     """
-    monkeypatch.setenv(name="HACKERRANK_API_TOKEN", value="synthetic")
     base = "https://www.hackerrank.com/x/api/v3/interview_templates"
     templates = [
         {"id": "101", "name": "First", "questions": [201]},
@@ -77,7 +74,11 @@ def test_template_results_file_preserves_wire_data(
             _ = router.get(url=f"{base}/102").respond(
                 status_code=200, json=templates[1]
             )
-            app.build()
+            with pytest.MonkeyPatch.context() as monkeypatch:
+                monkeypatch.setenv(  # noqa: PATCH001
+                    name="HACKERRANK_API_TOKEN", value="synthetic"
+                )
+                app.build()
         assert app.statuscode == 0
         results: object = jsonlib.loads(
             s=(Path(app.outdir) / "hackerrank-api-results.json").read_text(
