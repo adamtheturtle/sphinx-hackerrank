@@ -98,10 +98,7 @@ Set ``hackerrank_manifest_guide_directory`` relative to the same root to discove
 Set ``hackerrank_manifest_validate_guideline_question_ids = True`` to reject duplicate question IDs across the discovered mappings before Sphinx reads any pages.
 The check is off by default so a directory can contain alternate mappings for the same question.
 
-Inside a directive, call ``sphinx_hackerrank.manifests.manifest_index(env=self.env)`` to read the index.
-The extension prepares it before Sphinx reads documents, including in parallel builds.
-It reads local declarations without contacting HackerRank.
-Use ``read_guideline(env=self.env, path=path)`` from the same module to read one guideline and track changes to its YAML mapping and linked project files.
+Inside a directive, call ``sphinx_hackerrank.manifests.read_guideline(env=self.env, path=path)`` to read a local guideline and track changes to its YAML mapping and linked project files.
 Pass a ``Path`` within the configured manifest root, either absolute or relative to that root.
 An explicit lookup can use any YAML filename, such as ``guides/review.yml``, even when ``hackerrank_manifest_guide_directory`` is unset.
 
@@ -151,41 +148,3 @@ MIT licensed.
    :target: https://github.com/adamtheturtle/sphinx-hackerrank/actions
 .. |PyPI| image:: https://badge.fury.io/py/sphinx-hackerrank.svg
    :target: https://badge.fury.io/py/sphinx-hackerrank
-
-Complete API publishing
------------------------
-
-Requires Python 3.13 or later.
-The explicit ``hackerrank-publish`` builder exports guidelines and then executes ``hackerrank_api_operations`` in order using the HackerRank SDK.
-Ordinary ``html`` and ``hackerrank`` builds remain offline.
-Every documented v3, ATS and SCIM operation is available.
-An empty publishing plan exports the operation catalogue without credentials.
-
-Configure a plan in ``conf.py``:
-
-.. code-block:: python
-
-   """Configure explicit API publishing."""
-
-   hackerrank_api_operations = [
-       {
-           "operation": "api_update_question",
-           "path_parameters": {"question_id": "123456"},
-           "body": {
-               "name": "Widget review",
-               "problem_statement": "Review the implementation.",
-               "type": "code",
-           },
-           "body_files": {"internal_notes": "interviewer-guidelines/review.html"},
-       },
-   ]
-
-Run ``sphinx-build -W -b hackerrank-publish docs build/hackerrank``.
-``body_files`` reads UTF-8 exports from inside the build directory and inserts that exact text into the request body.
-The uploader validates operations and files before sending requests.
-Question writes use the SDK's shared validation for AI prompts, including prompts read from exported files.
-A known unsupported question type or an overlong prompt prevents the entire plan from publishing.
-Use ``HACKERRANK_API_TOKEN`` for v3 operations and a separate ``HACKERRANK_SCIM_API_TOKEN`` for SCIM provisioning.
-The builder writes ``hackerrank-api-results.json`` and ``hackerrank-api-catalogue.json`` with complete responses and request schemas.
-
-The publishing builder requires ``hackerrank>=2026.11.10``.

@@ -16,7 +16,6 @@ from sphinx_hackerrank.exports import (
     is_metadata_sequence,
     native_export_containers,
 )
-from sphinx_hackerrank.publisher import HackerRankPublishBuilder
 from sphinx_hackerrank.writer import depart_export, visit_export
 
 __all__ = ["GuidelineExportNode"]
@@ -35,7 +34,7 @@ def _add_static_path(_app: Sphinx, config: Config, /) -> None:
 
 
 def _register_config(*, registrar: ConfigRegistrar) -> None:
-    """Register settings for rendering and publishing."""
+    """Register settings for rendering."""
     registrar.add_config_value(
         "hackerrank_source_url", None, "html", (str, type(None))
     )
@@ -46,7 +45,6 @@ def _register_config(*, registrar: ConfigRegistrar) -> None:
     registrar.add_config_value(
         "hackerrank_source_anchors", source_anchors_default, "html", bool
     )
-    registrar.add_config_value("hackerrank_api_operations", [], "html", list)
 
 
 def setup(app: Sphinx, /) -> ExtensionMetadata:
@@ -60,7 +58,6 @@ def setup(app: Sphinx, /) -> ExtensionMetadata:
         event="doctree-resolved", callback=native_export_containers, priority=0
     )
     app.add_builder(builder=HackerRankBuilder)
-    app.add_builder(builder=HackerRankPublishBuilder)
     _register_config(registrar=app)
     return {
         "version": __version__,

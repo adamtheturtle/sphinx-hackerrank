@@ -79,7 +79,7 @@ def _load_index(
     data["root"] = root
 
 
-def manifest_index(*, env: BuildEnvironment) -> ManifestIndex:
+def _manifest_index(*, env: BuildEnvironment) -> ManifestIndex:
     """Return the manifest index for the current build."""
     index: object = env.get_domain(domainname=_ManifestDomain.name).data[
         "index"
@@ -88,7 +88,7 @@ def manifest_index(*, env: BuildEnvironment) -> ManifestIndex:
     return index
 
 
-def manifest_root(*, env: BuildEnvironment) -> Path:
+def _manifest_root(*, env: BuildEnvironment) -> Path:
     """Return the resolved manifest root for the current build."""
     root: object = env.get_domain(domainname=_ManifestDomain.name).data["root"]
     assert isinstance(root, Path)
@@ -100,14 +100,14 @@ def read_guideline(*, env: BuildEnvironment, path: Path) -> ResolvedGuideline:
 
     Relative paths start at the configured manifest root.
     """
-    root = manifest_root(env=env)
+    root = _manifest_root(env=env)
     candidate = root / path
     candidate = candidate.parent.resolve() / candidate.name
     reference = candidate.relative_to(root).as_posix()
     env.note_dependency(filename=candidate)
     if not candidate.is_file():
         raise FileNotFoundError(candidate)
-    guideline = manifest_index(env=env).guidelines.get(reference)
+    guideline = _manifest_index(env=env).guidelines.get(reference)
     if guideline is None:
         guideline = resolve_guideline(
             root=root, path=inside(root=root, reference=reference)

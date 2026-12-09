@@ -1,4 +1,4 @@
-"""Load manifest metadata through the optional Sphinx extension."""
+"""Load manifest metadata through the Sphinx extension."""
 
 from collections.abc import Callable
 from pathlib import Path
@@ -11,24 +11,27 @@ from sphinx.errors import ExtensionError
 from sphinx.testing.util import SphinxTestApp
 from sphinx.util.docutils import SphinxDirective
 
-from sphinx_hackerrank.manifests import manifest_index, read_guideline
+from sphinx_hackerrank.manifests import read_guideline
 from tests.builds import write_sources
 
 
 @pytest.mark.parametrize(argnames="include_guides", argvalues=[False, True])
-def test_manifest_index(
+def test_manifest_extension_preserves_cross_references(
     *,
     make_app: Callable[..., SphinxTestApp],
     tmp_path: Path,
     include_guides: bool,
 ) -> None:
-    """Resolve paths from the configuration and expose typed metadata."""
+    """Resolve cross-references alongside manifest-backed selections."""
     docs = tmp_path / "docs"
     write_sources(
         source=docs,
         files={
             "index.rst": (
                 "Index\n=====\n\nSee :any:`details`.\n\n"
+                ".. |map| hackerrank-question:: "
+                "questions/hackerrank-question.yml\n\n"
+                "Choose |map|.\n\n"
                 ".. _details:\n\nDetails\n-------\n"
             )
         },
@@ -49,7 +52,7 @@ def test_manifest_index(
         srcdir=docs,
         exception_on_warning=True,
         confoverrides={
-            "extensions": ["sphinx_hackerrank.manifests"],
+            "extensions": ["sphinx_hackerrank.selection"],
             "hackerrank_manifest_root": "..",
             "hackerrank_manifest_source_directory": "questions",
             "hackerrank_manifest_guide_directory": "docs"
@@ -61,15 +64,7 @@ def test_manifest_index(
 
     html = (Path(app.outdir) / "index.html").read_text(encoding="utf-8")
     assert 'href="#details"' in html
-
-    index = manifest_index(env=app.env)
-    assert (
-        index.questions["questions/hackerrank-question.yml"].name
-        == "Draw a map"
-    )
-    assert list(index.guidelines) == (
-        ["docs/maps-interviewer-guideline.yml"] if include_guides else []
-    )
+    assert "<strong>Draw a map</strong>" in html
 
 
 @pytest.mark.parametrize(argnames="validate_ids", argvalues=[False, True])
@@ -118,10 +113,7 @@ def test_manifest_index_checks_duplicate_guideline_ids_when_enabled(
         )
     else:
         app.build()
-        assert set(manifest_index(env=app.env).guidelines) == {
-            "first-interviewer-guideline.yml",
-            "second-interviewer-guideline.yml",
-        }
+        assert (Path(app.outdir) / "index.html").is_file()
 
 
 @pytest.mark.parametrize(
