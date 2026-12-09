@@ -49,6 +49,7 @@ dev = [
     "actionlint-py==1.7.12.25",
     "beartype==0.23.1",
     "check-manifest==0.51",
+    "click==8.5.1",
     "deptry==0.25.1",
     "doc8==2.0.0",
     "doc8-inline-markup==2026.11.18.3",
@@ -455,7 +456,6 @@ run.source = [ "src/", "tests" ]
 # These scripts run separately in CI, outside pytest.
 run.omit = [ "tests/wheel_smoke.py" ]
 run.branch = true
-run.patch = [ "subprocess" ]
 report.fail_under = 100
 report.exclude_also = [
     "if TYPE_CHECKING:",

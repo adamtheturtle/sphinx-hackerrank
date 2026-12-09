@@ -1,9 +1,6 @@
 """Verify explicit API publishing and credential-free ordinary builds."""
 
 import json as jsonlib
-import os
-import subprocess
-import sys
 from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
@@ -12,6 +9,7 @@ from typing import BinaryIO, TypeIs, override
 import pytest
 import respx
 from beartype.door import TypeHint
+from click.testing import CliRunner
 from hackerrank.api import api_operations
 from hackerrank.transports import Transport, TransportResponse
 from hackerrank.types import JSONValue
@@ -33,28 +31,7 @@ def _is_json_array(value: object, /) -> TypeIs[list[object]]:
 
 
 def test_template_results_file_preserves_wire_data(*, tmp_path: Path) -> None:
-    """Build with the default SDK transport in a process with
-    credentials.
-    """
-    helper = build_template_results.__name__
-    _ = subprocess.run(  # noqa: S603 - fixed test command
-        args=[
-            sys.executable,
-            "-c",
-            (
-                "import sys; from pathlib import Path; "
-                f"from tests.test_publisher import {helper}; "
-                f"{helper}(tmp_path=Path(sys.argv[1]))"
-            ),
-            str(object=tmp_path),
-        ],
-        env={**os.environ, "HACKERRANK_API_TOKEN": "synthetic"},
-        check=True,
-    )
-
-
-def build_template_results(*, tmp_path: Path) -> None:
-    """Verify that the default transport preserves the results."""
+    """Build results through the default SDK transport without type loss."""
     base = "https://www.hackerrank.com/x/api/v3/interview_templates"
     templates = [
         {"id": "101", "name": "First", "questions": [201]},
@@ -89,7 +66,10 @@ def build_template_results(*, tmp_path: Path) -> None:
         },
     )
     try:
-        with respx.mock(assert_all_called=True) as router:
+        with (
+            CliRunner().isolation(env={"HACKERRANK_API_TOKEN": "synthetic"}),
+            respx.mock(assert_all_called=True) as router,
+        ):
             _ = router.get(url=base, params={"limit": "2"}).respond(
                 status_code=200, json=page
             )
