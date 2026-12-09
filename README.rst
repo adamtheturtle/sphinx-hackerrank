@@ -47,9 +47,9 @@ Add ``"sphinx_hackerrank.selection"`` to ``extensions`` to enable them.
 
    .. hackerrank-questions::
 
-The two substitution directives take paths relative to ``hackerrank_manifest_root``, which defaults to the directory containing ``conf.py``.
+``hackerrank-question`` and ``hackerrank-template`` take paths relative to ``hackerrank_manifest_root``, which defaults to the directory containing ``conf.py``.
 Set ``hackerrank_manifest_source_directory = "questions"`` to find the declarations in this example.
-``hackerrank-questions`` lists questions from the current document's guideline mapping.
+``hackerrank-questions`` lists questions from the guideline mapping for the current document.
 With ``hackerrank_manifest_guide_directory = "guides"``, ``review.rst`` uses ``guides/review-interviewer-guideline.yml`` relative to the manifest root.
 
 See the `sample project <https://github.com/adamtheturtle/sphinx-hackerrank/tree/main/sample>`_ for collapsible and reusable sections.
