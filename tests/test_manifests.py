@@ -2,8 +2,10 @@
 
 from collections.abc import Callable
 from pathlib import Path
+from textwrap import dedent
 
 import pytest
+from sphinx.errors import ExtensionError
 from sphinx.testing.util import SphinxTestApp
 
 from sphinx_hackerrank.manifests import manifest_index
@@ -65,3 +67,55 @@ def test_manifest_index(
     assert list(index.guidelines) == (
         ["docs/maps-interviewer-guideline.yml"] if include_guides else []
     )
+
+
+@pytest.mark.parametrize(argnames="validate_ids", argvalues=[False, True])
+def test_manifest_index_checks_duplicate_guideline_ids_when_enabled(
+    *,
+    make_app: Callable[..., SphinxTestApp],
+    tmp_path: Path,
+    validate_ids: bool,
+) -> None:
+    """Allow alternate mappings by default and reject them on request."""
+    docs = tmp_path / "docs"
+    write_sources(
+        source=docs,
+        files={
+            "index.rst": "Index\n=====\n",
+            "first-interviewer-guideline.yml": dedent(
+                text="""\
+                version: 1
+                question_type: code
+                questions:
+                  - {language: python, name: First, question_id: '13'}
+                """
+            ),
+            "second-interviewer-guideline.yml": dedent(
+                text="""\
+                version: 1
+                question_type: code
+                questions:
+                  - {language: ruby, name: Second, question_id: '13'}
+                """
+            ),
+        },
+    )
+    config: dict[str, object] = {
+        "extensions": ["sphinx_hackerrank.manifests"],
+        "hackerrank_manifest_guide_directory": ".",
+    }
+    if validate_ids:
+        config["hackerrank_manifest_validate_guideline_question_ids"] = True
+    app = make_app(srcdir=docs, confoverrides=config)
+    if validate_ids:
+        with pytest.raises(expected_exception=ExtensionError) as error:
+            app.build()
+        assert str(object=error.value.orig_exc) == (
+            "second-interviewer-guideline.yml: duplicate question 13"
+        )
+    else:
+        app.build()
+        assert set(manifest_index(env=app.env).guidelines) == {
+            "first-interviewer-guideline.yml",
+            "second-interviewer-guideline.yml",
+        }
