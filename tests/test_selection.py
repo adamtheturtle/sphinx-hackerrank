@@ -1,4 +1,6 @@
-"""Render selection instructions for a standalone documentation project."""
+"""Render selection instructions for a standalone documentation
+project.
+"""
 
 from collections.abc import Callable
 from pathlib import Path
@@ -67,7 +69,9 @@ def _selection_project(*, root: Path, docname: str) -> dict[str, object]:
 def test_selection_tracks_manifest_names(
     *, make_app: Callable[..., SphinxTestApp], tmp_path: Path, docname: str
 ) -> None:
-    """Each declaration independently invalidates the page using its name."""
+    """Each declaration independently invalidates the page using its
+    name.
+    """
     app = make_app(
         srcdir=tmp_path / "docs" / "source",
         buildername="html",
@@ -138,7 +142,9 @@ def test_selection_reports_missing_declaration(
 def test_selection_requires_mapped_questions(
     *, make_app: Callable[..., SphinxTestApp], tmp_path: Path, configured: bool
 ) -> None:
-    """A question list requires a guide directory and a non-preview entry."""
+    """A question list requires a guide directory and a non-preview
+    entry.
+    """
     config = _selection_project(root=tmp_path, docname="index")
     if configured:
         mapping = (

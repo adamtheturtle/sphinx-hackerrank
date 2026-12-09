@@ -47,7 +47,9 @@ class _GuidelineQuestions(SphinxDirective):
 
     @override
     def run(self) -> list[nodes.Node]:
-        """List question names in declaration order, excluding previews."""
+        """List question names in declaration order, excluding
+        previews.
+        """
         guides: object = self.config["hackerrank_manifest_guide_directory"]
         if not isinstance(guides, str):
             raise self.error(message="Set hackerrank_manifest_guide_directory")
@@ -74,7 +76,9 @@ class _GuidelineQuestions(SphinxDirective):
 
 
 def setup(app: Sphinx, /) -> ExtensionMetadata:
-    """Register optional directives that display manifest question names."""
+    """Register optional directives that display manifest question
+    names.
+    """
     app.setup_extension(extname="sphinx_hackerrank.manifests")
     app.add_directive(name="hackerrank-question", cls=_ManifestName)
     app.add_directive(name="hackerrank-template", cls=_ManifestName)
