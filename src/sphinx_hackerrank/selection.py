@@ -4,7 +4,12 @@ from pathlib import Path
 from typing import override
 
 from docutils import nodes
-from hackerrank_manifests.manifests import inside
+from hackerrank_manifests.guidelines import ResolvedGuideline
+from hackerrank_manifests.manifests import (
+    GuidelineReference,
+    ProjectReference,
+    inside,
+)
 from sphinx.application import Sphinx
 from sphinx.util.docutils import SphinxDirective
 from sphinx.util.typing import ExtensionMetadata
@@ -36,7 +41,72 @@ class _ManifestName(SphinxDirective):
                 message=f"{self.name}: unknown manifest {self.arguments[0]!r}"
             ) from error
         self.env.note_dependency(filename=path)
+        if (
+            self.name == "hackerrank-template"
+            and self.config["hackerrank_manifest_validate_template_questions"]
+        ):
+            self._check_template_questions(
+                reference=path.relative_to(root).as_posix()
+            )
         return [nodes.strong(text=name)]
+
+    def _check_template_questions(self, *, reference: str) -> None:
+        guide = _current_guideline(self)
+        index = manifest_index(env=self.env)
+        root = manifest_root(env=self.env)
+        template = index.templates[reference]
+        ids: set[str | None] = set()
+        for entry in template.questions:
+            if isinstance(entry, GuidelineReference):
+                mapping = read_guideline(
+                    env=self.env, path=Path(entry.guideline)
+                )
+                variants = {
+                    view.language: view
+                    for view in [*mapping.questions, *mapping.previews]
+                }
+                ids.update(
+                    view.question_id
+                    for view in entry.select(variants=variants)
+                )
+            elif isinstance(entry, ProjectReference):
+                self.env.note_dependency(filename=root / entry.project)
+                ids.add(index.questions[entry.project].question_id)
+            else:
+                ids.add(entry.question_id)
+        missing = [
+            question.name
+            for question in guide.questions
+            if question.question_id is None or question.question_id not in ids
+        ]
+        if missing:
+            raise self.error(
+                message=(
+                    f"{reference} omits declared question IDs: "
+                    + ", ".join(missing)
+                )
+            )
+
+
+def _current_guideline(directive: SphinxDirective, /) -> ResolvedGuideline:
+    guides: object = directive.config["hackerrank_manifest_guide_directory"]
+    if not isinstance(guides, str):
+        raise directive.error(
+            message="Set hackerrank_manifest_guide_directory"
+        )
+    docname = directive.env.docname.removesuffix("-interviewer-guideline")
+    path = Path(guides) / f"{docname}-interviewer-guideline.yml"
+    try:
+        guideline = read_guideline(env=directive.env, path=path)
+    except (FileNotFoundError, KeyError, ValueError) as error:
+        raise directive.error(
+            message=f"Unknown guideline {path.as_posix()!r}"
+        ) from error
+    if not bool(guideline.questions):
+        raise directive.error(
+            message=f"No declared questions in {path.as_posix()!r}"
+        )
+    return guideline
 
 
 class _GuidelineQuestions(SphinxDirective):
@@ -47,21 +117,7 @@ class _GuidelineQuestions(SphinxDirective):
         """List question names in declaration order, excluding
         previews.
         """
-        guides: object = self.config["hackerrank_manifest_guide_directory"]
-        if not isinstance(guides, str):
-            raise self.error(message="Set hackerrank_manifest_guide_directory")
-        docname = self.env.docname.removesuffix("-interviewer-guideline")
-        path = Path(guides) / f"{docname}-interviewer-guideline.yml"
-        try:
-            guideline = read_guideline(env=self.env, path=path)
-        except (FileNotFoundError, KeyError, ValueError) as error:
-            raise self.error(
-                message=f"Unknown guideline {path.as_posix()!r}"
-            ) from error
-        if not bool(guideline.questions):
-            raise self.error(
-                message=f"No declared questions in {path.as_posix()!r}"
-            )
+        guideline = _current_guideline(self)
         listing = nodes.bullet_list()
         for question in guideline.questions:
             paragraph = nodes.paragraph()

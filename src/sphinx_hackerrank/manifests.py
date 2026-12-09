@@ -89,6 +89,14 @@ def _register_config(*, registrar: ConfigRegistrar) -> None:
         bool,
     )
 
+    validate_template_questions_default = False
+    registrar.add_config_value(
+        "hackerrank_manifest_validate_template_questions",
+        validate_template_questions_default,
+        "env",
+        bool,
+    )
+
 
 def setup(app: Sphinx, /) -> ExtensionMetadata:
     """Register optional manifest support before document reads."""

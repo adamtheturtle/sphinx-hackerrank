@@ -827,17 +827,18 @@ wheels = [
 
 [[package]]
 name = "hackerrank-manifests"
-version = "2026.12.9"
+version = "2026.12.9.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
+    { name = "click" },
     { name = "hackerrank" },
     { name = "markdown-it-py" },
     { name = "pydantic" },
     { name = "ruamel-yaml" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/b0/bd/437198984ede5f794daedfc7595fb0ab33440f77805b0a700ab997fa2aed/hackerrank_manifests-2026.12.9.tar.gz", hash = "sha256:891acb7d30be02b9afac553edce6ed3031603073f7190eee564d7601b1d2ccb5", size = 128684, upload-time = "2026-12-09T13:06:49.769Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/92/1c/c5af213fb06b57e934133e7379afae78573e95ca06e03147afd64297d694/hackerrank_manifests-2026.12.9.3.tar.gz", hash = "sha256:bbb77cec4f0814f0f4d0022589224532bd941768300fafef459f194cabf582c5", size = 135566, upload-time = "2026-12-09T23:04:30.795Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/fb/af/d2197919e7c937d47a73aceaffcef3d5ddca99daf9875d76f05f76e33c13/hackerrank_manifests-2026.12.9-py3-none-any.whl", hash = "sha256:ddd0bd5ba5fc3e05635d66dde88ab6fef7c4a2e2831b5088f6388631f3041772", size = 35965, upload-time = "2026-12-09T13:06:48.528Z" },
+    { url = "https://files.pythonhosted.org/packages/46/95/3acf0a1409826b9382f13b76c9e0aca9870ab6ded3c4a01aeb19f3194ebb/hackerrank_manifests-2026.12.9.3-py3-none-any.whl", hash = "sha256:0b1ea49004e71a1d91a9c0a89cada275bb82a2df7015d49a4f99bb7d41d11bf0", size = 37377, upload-time = "2026-12-09T23:04:29.681Z" },
 ]
 
 [[package]]
@@ -2327,7 +2328,7 @@ release = [
 requires-dist = [
     { name = "beautifulsoup4", specifier = ">=4.15.0" },
     { name = "docutils", specifier = ">=0.21.2" },
-    { name = "hackerrank-manifests", specifier = ">=2026.12.9" },
+    { name = "hackerrank-manifests", specifier = ">=2026.12.9.2" },
     { name = "sphinx", specifier = ">=9.1.1,<10" },
 ]
 
