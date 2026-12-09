@@ -102,6 +102,8 @@ The check is off by default so a directory can contain alternate mappings for th
 Inside a directive, call ``sphinx_hackerrank.manifests.manifest_index(env=self.env)`` to read the index.
 The extension prepares it before Sphinx reads documents, including in parallel builds.
 It reads local declarations without contacting HackerRank.
+Use ``read_guideline(env=self.env, path=path)`` from the same module to read one guideline and track changes to its YAML mapping and linked project files.
+Pass an absolute path or a path relative to the configured manifest root.
 
 Migrating from selector exports
 -------------------------------
