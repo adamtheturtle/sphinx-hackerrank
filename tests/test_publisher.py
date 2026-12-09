@@ -1,6 +1,7 @@
 """Verify explicit API publishing and credential-free ordinary builds."""
 
 import json as jsonlib
+import os
 from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
@@ -9,7 +10,6 @@ from typing import BinaryIO, TypeIs, override
 import pytest
 import respx
 from beartype.door import TypeHint
-from click.testing import CliRunner
 from hackerrank.api import api_operations
 from hackerrank.transports import Transport, TransportResponse
 from hackerrank.types import JSONValue
@@ -68,17 +68,24 @@ def test_template_results_file_preserves_wire_data(*, tmp_path: Path) -> None:
         },
     )
     try:
-        with (
-            CliRunner().isolation(env={"HACKERRANK_API_TOKEN": "synthetic"}),
-            respx.mock(assert_all_called=True) as router,
-        ):
+        with respx.mock(assert_all_called=True) as router:
             _ = router.get(url=base, params={"limit": "2"}).respond(
                 status_code=200, json=page
             )
             _ = router.get(url=f"{base}/102").respond(
                 status_code=200, json=templates[1]
             )
-            app.build()
+            env_name = "HACKERRANK_API_TOKEN"
+            previous_token = {
+                name: os.environ[name]
+                for name in os.environ.keys() & {env_name}
+            }
+            os.environ[env_name] = "synthetic"
+            try:
+                app.build()
+            finally:
+                del os.environ[env_name]
+                os.environ.update(previous_token)
         assert app.statuscode == 0
         results: object = jsonlib.loads(
             s=(Path(app.outdir) / "hackerrank-api-results.json").read_text(
