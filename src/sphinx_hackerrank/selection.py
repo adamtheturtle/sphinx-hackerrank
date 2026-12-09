@@ -51,6 +51,7 @@ class _ManifestName(SphinxDirective):
         return [nodes.strong(text=name)]
 
     def _check_template_questions(self, *, reference: str) -> None:
+        """Check that the template includes the questions in the guide."""
         guide = _current_guideline(self)
         index = manifest_index(env=self.env)
         root = manifest_root(env=self.env)
@@ -89,6 +90,7 @@ class _ManifestName(SphinxDirective):
 
 
 def _current_guideline(directive: SphinxDirective, /) -> ResolvedGuideline:
+    """Read the mapping for the current document."""
     guides: object = directive.config["hackerrank_manifest_guide_directory"]
     if not isinstance(guides, str):
         raise directive.error(
