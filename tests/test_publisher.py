@@ -1,7 +1,6 @@
 """Verify explicit API publishing and credential-free ordinary builds."""
 
 import json as jsonlib
-import os
 from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
@@ -75,17 +74,11 @@ def test_template_results_file_preserves_wire_data(*, tmp_path: Path) -> None:
             _ = router.get(url=f"{base}/102").respond(
                 status_code=200, json=templates[1]
             )
-            env_name = "HACKERRANK_API_TOKEN"
-            previous_token = {
-                name: os.environ[name]
-                for name in os.environ.keys() & {env_name}
-            }
-            os.environ[env_name] = "synthetic"
-            try:
+            with pytest.MonkeyPatch.context() as monkeypatch:
+                monkeypatch.setenv(  # noqa: PATCH001
+                    name="HACKERRANK_API_TOKEN", value="synthetic"
+                )
                 app.build()
-            finally:
-                del os.environ[env_name]
-                os.environ.update(previous_token)
         assert app.statuscode == 0
         results: object = jsonlib.loads(
             s=(Path(app.outdir) / "hackerrank-api-results.json").read_text(
