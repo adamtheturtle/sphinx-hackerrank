@@ -9,11 +9,8 @@ from sphinx.application import Sphinx
 from sphinx.util.docutils import SphinxDirective
 from sphinx.util.typing import ExtensionMetadata
 
-from sphinx_hackerrank.manifests import (
-    manifest_index,
-    manifest_root,
-    read_guideline,
-)
+from sphinx_hackerrank._manifest_state import manifest_index, manifest_root
+from sphinx_hackerrank.manifests import read_guideline
 
 
 class _ManifestName(SphinxDirective):

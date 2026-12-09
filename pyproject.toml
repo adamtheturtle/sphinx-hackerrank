@@ -37,7 +37,6 @@ dynamic = [
 dependencies = [
     "beautifulsoup4>=4.15.0",
     "docutils>=0.21.2",
-    "hackerrank>=2026.11.10",
     "hackerrank-manifests>=2026.12.9",
     "sphinx>=9.1.1,<10",
 ]
@@ -73,7 +72,6 @@ dev = [
     "pytest==9.2.0",
     "pytest-beartype==0.3.0",
     "pytest-cov==7.1.0",
-    "respx==0.23.1",
     "ruff==0.17.6",
     # We add shellcheck-py not only for shell scripts and shell code blocks,
     # but also because having it installed means that ``actionlint-py`` will
@@ -532,7 +530,6 @@ source_modules = [
     "sphinx_hackerrank.writer",
 ]
 forbidden_modules = [
-    "sphinx_hackerrank.publisher",
     "hackerrank",
     "httpx",
     "httpx2",
