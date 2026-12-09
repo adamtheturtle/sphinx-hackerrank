@@ -40,6 +40,7 @@ dependencies = [
     "hackerrank>=2026.11.10",
     "sphinx>=9.1.1,<10",
 ]
+optional-dependencies.manifests = [ "hackerrank-manifests>=2026.12.7" ]
 urls.Issues = "https://github.com/adamtheturtle/sphinx-hackerrank/issues"
 urls.Source = "https://github.com/adamtheturtle/sphinx-hackerrank"
 
@@ -52,19 +53,22 @@ dev = [
     "doc8==2.0.0",
     "doc8-inline-markup==2026.11.18.3",
     "doccmd==2026.9.16.1",
+    "hackerrank-manifests==2026.12.7.1",
+    "import-linter==2.17",
     "interrogate==1.7.0",
     "mypy==2.4.1",
     "mypy-pytest-parametrize==2026.10.5.1",
     "mypy-strict-kwargs==2026.10.19",
     "myst-parser==5.2.0",
     "no-defaults==2026.9.1",
-    "no-tuple-returns==2026.12.6",
+    "no-tuple-returns==2026.12.7",
     "patch-linter==1.0.0",
-    "prek==0.5.12",
+    "prek==0.6.0",
+    "pydoclint==0.12.0",
     "pydocstringformatter==1.0.0",
     "pylint[spelling]==4.1.5",
-    "pyproject-fmt==2.31.3",
-    "pyrefly==1.5.1",
+    "pyproject-fmt==2.31.4",
+    "pyrefly==1.5.2",
     "pyright==1.1.414",
     "pyroma==5.0.1",
     "pytest==9.2.0",
@@ -81,15 +85,16 @@ dev = [
     "sphinx-lint==1.0.2",
     "sphinx-section-include==2026.11.2.5",
     "sphinx-toolbox==4.4.0",
-    "strict-kwargs==2026.11.14",
+    "strict-kwargs==2026.12.7.post4",
     "towncrier==26.9.0",
-    "ty==0.0.115",
+    "ty==1.2.0",
     "types-docutils==0.23.0.20261122",
     "vale==3.29.0.0",
     "vulture==2.16",
     "yamlfix==1.19.1",
     "zizmor==1.33.1",
 ]
+format-dedent = [ "format-dedent==0.2.0" ]
 release = [ "check-wheel-contents==0.6.3", "towncrier==26.9.0" ]
 
 [tool.setuptools]
@@ -109,6 +114,11 @@ zip-safe = false
 #
 # Code to match this is in ``conf.py``.
 version_scheme = "post-release"
+
+[tool.uv]
+# Remove this source override when the fix ships on PyPI.
+# https://github.com/15r10nk/format-dedent/issues/6
+sources.format-dedent = { git = "https://github.com/adamtheturtle/format-dedent.git", rev = "3cb0f30cf028725f32b8dcd11151e69f997f108e" }
 
 [tool.ruff]
 line-length = 79
@@ -148,7 +158,7 @@ lint.per-file-ignores."tests/wheel_smoke.py" = [ "S603", "S607", "T201" ]
 lint.unfixable = [
     "ERA001",
 ]
-lint.external = [ "NOD", "NTR" ]
+lint.external = [ "NOD" ]
 lint.flake8-tidy-imports.banned-api."operator.attrgetter".msg = "operator.attrgetter is banned: use a lambda instead."
 lint.flake8-tidy-imports.banned-api."typing.cast".msg = """\
     typing.cast is banned: use explicit type narrowing or a typed variable instead.\
@@ -261,6 +271,16 @@ SPELLING.spelling-private-dict-file = "spelling_private_dict.txt"
 # Tells whether to store unknown words to indicated private dictionary in
 # --spelling-private-dict-file option instead of raising a message.
 SPELLING.spelling-store-unknown-words = "no"
+
+[tool.pydoclint]
+allow-init-docstring = true
+arg-type-hints-in-docstring = false
+check-return-types = false
+check-style-mismatch = true
+check-yield-types = false
+include-stub-files = true
+should-declare-assert-error-if-assert-statement-exists = true
+style = "google"
 
 [tool.interrogate]
 fail-under = 100
@@ -480,6 +500,7 @@ private_only = true
 per_file_enforcement."tests/**" = "all"
 
 [tool.strict_kwargs]
+select = [ "ALL" ]
 # Path methods are positional-only on Python 3.12; dirname is on 3.15.
 ignore_names = [
     "pathlib.Path.relative_to",
@@ -496,4 +517,32 @@ ignore_names = [
     "pathlib.PurePath.relative_to",
     "pathlib.PurePath.is_relative_to",
     "posixpath.dirname",
+]
+
+[tool.importlinter]
+root_package = "sphinx_hackerrank"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+id = "build-without-publication"
+name = "Export builders and writers stay independent of HackerRank publication"
+type = "forbidden"
+source_modules = [
+    "sphinx_hackerrank.builder",
+    "sphinx_hackerrank.exports",
+    "sphinx_hackerrank.html",
+    "sphinx_hackerrank.writer",
+]
+forbidden_modules = [
+    "sphinx_hackerrank.publisher",
+    "hackerrank",
+    "httpx",
+    "httpx2",
+]
+
+[tool.fixit]
+disable = [ "fixit.rules" ]
+enable = [
+    "fixit.rules:NoNamedTuple",
+    "fixit.rules.extra:ExplicitFrozenDataclass",
 ]

@@ -32,18 +32,19 @@ def _is_json_array(value: object, /) -> TypeIs[list[object]]:
     return isinstance(value, list)
 
 
-def test_template_results_file_preserves_wire_data(tmp_path: Path) -> None:
+def test_template_results_file_preserves_wire_data(*, tmp_path: Path) -> None:
     """Build with the default SDK transport in a process with
     credentials.
     """
+    helper = build_template_results.__name__
     _ = subprocess.run(  # noqa: S603 - fixed test command
         args=[
             sys.executable,
             "-c",
             (
                 "import sys; from pathlib import Path; "
-                "from tests.test_publisher import build_template_results; "
-                "build_template_results(tmp_path=Path(sys.argv[1]))"
+                f"from tests.test_publisher import {helper}; "
+                f"{helper}(tmp_path=Path(sys.argv[1]))"
             ),
             str(object=tmp_path),
         ],
@@ -112,7 +113,7 @@ def build_template_results(*, tmp_path: Path) -> None:
         app.cleanup()
 
 
-@dataclass
+@dataclass(frozen=True)
 class PublishingTransport(Transport):
     """Capture actual SDK writes without a live account."""
 
@@ -143,7 +144,7 @@ class PublishingTransport(Transport):
         )
 
 
-def test_every_operation_is_publishable(tmp_path: Path) -> None:
+def test_every_operation_is_publishable(*, tmp_path: Path) -> None:
     """Every API operation reaches the documented transport
     route.
     """
@@ -188,6 +189,7 @@ def test_every_operation_is_publishable(tmp_path: Path) -> None:
 
 
 def test_exported_guidelines_are_read_exactly_before_writes(
+    *,
     tmp_path: Path,
 ) -> None:
     """Publish exported text while preserving its whitespace and other body
@@ -234,7 +236,7 @@ def test_exported_guidelines_are_read_exactly_before_writes(
     ],
 )
 def test_invalid_plan_prevents_all_requests(
-    plan: dict[str, JSONValue], tmp_path: Path
+    *, plan: dict[str, JSONValue], tmp_path: Path
 ) -> None:
     """Validate the whole plan before executing even its first valid
     operation.
@@ -254,7 +256,7 @@ def test_invalid_plan_prevents_all_requests(
     argnames="operation",
     argvalues=["api_list_all_tests", "api_scim_list_users"],
 )
-def test_missing_credentials(operation: str, tmp_path: Path) -> None:
+def test_missing_credentials(*, operation: str, tmp_path: Path) -> None:
     """Report the required credential kind without making a request."""
     transport = PublishingTransport(status=200, requests=[])
     with pytest.raises(expected_exception=SphinxError, match="TOKEN"):
@@ -267,7 +269,7 @@ def test_missing_credentials(operation: str, tmp_path: Path) -> None:
     assert len(transport.requests) == 0
 
 
-def test_scim_only_and_api_failure(tmp_path: Path) -> None:
+def test_scim_only_and_api_failure(*, tmp_path: Path) -> None:
     """Provisioning works independently and failed responses do not expose
     bodies.
     """
@@ -290,7 +292,7 @@ def test_scim_only_and_api_failure(tmp_path: Path) -> None:
     assert "synthetic-secret" not in str(object=error.value)
 
 
-def test_empty_plan_is_offline(tmp_path: Path) -> None:
+def test_empty_plan_is_offline(*, tmp_path: Path) -> None:
     """An explicit publish build with no operations needs no
     credentials.
     """
@@ -331,7 +333,7 @@ def test_invalid_question_prompt_prevents_all_publishing(
     assert len(transport.requests) == 0
 
 
-def test_normal_and_publish_builders(tmp_path: Path) -> None:
+def test_normal_and_publish_builders(*, tmp_path: Path) -> None:
     """Ordinary exports ignore API plans; the explicit builder writes
     catalogue/results.
     """
@@ -382,7 +384,7 @@ def test_normal_and_publish_builders(tmp_path: Path) -> None:
             app.cleanup()
 
 
-def test_builder_rejects_non_list_plan(tmp_path: Path) -> None:
+def test_builder_rejects_non_list_plan(*, tmp_path: Path) -> None:
     """Reject malformed configuration instead of interpreting object keys
     as operations.
     """

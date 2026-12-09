@@ -8,14 +8,14 @@ from sphinx_hackerrank.exports import GuidelineExportNode
 
 
 def visit_export(
-    translator: HTML5Translator, node: GuidelineExportNode
+    translator: HTML5Translator, node: GuidelineExportNode, /
 ) -> None:
     """Render the export as a standard styled container."""
     translator.visit_container(node=node)
 
 
 def depart_export(
-    translator: HTML5Translator, node: GuidelineExportNode
+    translator: HTML5Translator, node: GuidelineExportNode, /
 ) -> None:
     """Close the container without capturing a whole-page rendering."""
     translator.depart_container(node=node)
