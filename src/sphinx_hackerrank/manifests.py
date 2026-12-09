@@ -10,6 +10,7 @@ from typing import Never, override
 from docutils import nodes
 from hackerrank_manifests.guidelines import (
     ResolvedGuideline,
+    resolve_guideline,
     validate_guideline_question_ids,
 )
 from hackerrank_manifests.inspection import ManifestIndex, inspect_manifests
@@ -88,7 +89,7 @@ def manifest_index(*, env: BuildEnvironment) -> ManifestIndex:
 
 
 def read_guideline(*, env: BuildEnvironment, path: Path) -> ResolvedGuideline:
-    """Return an indexed guideline and track its YAML dependencies.
+    """Resolve a guideline and track its YAML dependencies.
 
     Relative paths start at the configured manifest root.
     """
@@ -100,7 +101,11 @@ def read_guideline(*, env: BuildEnvironment, path: Path) -> ResolvedGuideline:
     env.note_dependency(filename=candidate)
     if not candidate.is_file():
         raise FileNotFoundError(candidate)
-    guideline = manifest_index(env=env).guidelines[reference]
+    guideline = manifest_index(env=env).guidelines.get(reference)
+    if guideline is None:
+        guideline = resolve_guideline(
+            root=root, path=inside(root=root, reference=reference)
+        )
     for view in guideline.questions:
         if view.project is not None:
             env.note_dependency(filename=root / view.project)

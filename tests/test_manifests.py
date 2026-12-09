@@ -124,11 +124,19 @@ def test_manifest_index_checks_duplicate_guideline_ids_when_enabled(
         }
 
 
-@pytest.mark.parametrize(argnames="present", argvalues=[True, False])
+@pytest.mark.parametrize(
+    argnames=("filename", "present"),
+    argvalues=[
+        ("map-interviewer-guideline.yml", True),
+        ("review.yml", True),
+        ("review.yml", False),
+    ],
+)
 def test_read_guideline_tracks_linked_yaml(
     *,
     make_app: Callable[..., SphinxTestApp],
     tmp_path: Path,
+    filename: str,
     present: bool,
 ) -> None:
     """Resolve from the configured root and rebuild after a project
@@ -139,16 +147,16 @@ def test_read_guideline_tracks_linked_yaml(
         source=docs,
         files={
             "index.rst": dedent(
-                text="""\
+                text=f"""\
                 Index
                 =====
 
-                .. guide-name:: guides/map-interviewer-guideline.yml
+                .. guide-name:: guides/{filename}
                 """
             )
         },
     )
-    guide = tmp_path / "guides" / "map-interviewer-guideline.yml"
+    guide = tmp_path / "guides" / filename
     guide.parent.mkdir()
     if present:
         _ = guide.write_text(
