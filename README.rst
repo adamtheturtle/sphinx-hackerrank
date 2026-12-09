@@ -103,8 +103,8 @@ Inside a directive, call ``sphinx_hackerrank.manifests.manifest_index(env=self.e
 The extension prepares it before Sphinx reads documents, including in parallel builds.
 It reads local declarations without contacting HackerRank.
 Use ``read_guideline(env=self.env, path=path)`` from the same module to read one guideline and track changes to its YAML mapping and linked project files.
-Pass an absolute path or a path relative to the configured manifest root.
-You can use any YAML filename for an explicit lookup.
+Pass a ``Path`` within the configured manifest root, either absolute or relative to that root.
+An explicit lookup can use any YAML filename, such as ``guides/review.yml``, even when ``hackerrank_manifest_guide_directory`` is unset.
 
 Migrating from selector exports
 -------------------------------
