@@ -35,7 +35,8 @@ In ``build/hackerrank/interviewer-guidelines/``, open ``index.html`` to preview 
 Question and template directives
 --------------------------------
 
-Add ``"sphinx_hackerrank.selection"`` to ``extensions`` to display names from HackerRank manifests:
+These directives read versioned YAML files in the format defined by the separate `hackerrank-manifests project <https://github.com/adamtheturtle/hackerrank-manifests/blob/main/README.rst>`_.
+Add ``"sphinx_hackerrank.selection"`` to ``extensions`` to enable them.
 
 .. code-block:: rst
 
