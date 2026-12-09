@@ -8,7 +8,7 @@ requires = [
 [project]
 name = "sphinx-hackerrank"
 description = "Build portable HackerRank Interviewer Guidelines from Sphinx documentation."
-readme = { file = "README.rst", content-type = "text/x-rst" }
+readme = { file = "README.md", content-type = "text/markdown" }
 keywords = [
     "documentation",
     "rst",
