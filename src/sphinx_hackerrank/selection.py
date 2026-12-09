@@ -79,7 +79,7 @@ class _ManifestName(SphinxDirective):
             for question in guide.questions
             if question.question_id is None or question.question_id not in ids
         ]
-        if missing:
+        if bool(missing):
             raise self.error(
                 message=(
                     f"{reference} omits declared question IDs: "
