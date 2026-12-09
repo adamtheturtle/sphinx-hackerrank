@@ -88,13 +88,19 @@ def manifest_index(*, env: BuildEnvironment) -> ManifestIndex:
     return index
 
 
+def manifest_root(*, env: BuildEnvironment) -> Path:
+    """Return the resolved manifest root for the current build."""
+    root: object = env.get_domain(domainname=_ManifestDomain.name).data["root"]
+    assert isinstance(root, Path)
+    return root
+
+
 def read_guideline(*, env: BuildEnvironment, path: Path) -> ResolvedGuideline:
     """Resolve a guideline and track its YAML dependencies.
 
     Relative paths start at the configured manifest root.
     """
-    root: object = env.get_domain(domainname=_ManifestDomain.name).data["root"]
-    assert isinstance(root, Path)
+    root = manifest_root(env=env)
     candidate = root / path
     candidate = candidate.parent.resolve() / candidate.name
     reference = candidate.relative_to(root).as_posix()

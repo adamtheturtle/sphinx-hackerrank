@@ -106,6 +106,26 @@ Use ``read_guideline(env=self.env, path=path)`` from the same module to read one
 Pass a ``Path`` within the configured manifest root, either absolute or relative to that root.
 An explicit lookup can use any YAML filename, such as ``guides/review.yml``, even when ``hackerrank_manifest_guide_directory`` is unset.
 
+Show question and template names
+--------------------------------
+
+Enable ``"sphinx_hackerrank.selection"`` to display the names declared in your HackerRank manifests.
+It loads the manifest extension and uses the configuration above.
+
+.. code-block:: rst
+
+   .. |template| hackerrank-template:: questions/hackerrank-interview-template.yml
+   .. |question| hackerrank-question:: questions/hackerrank-question.yml
+
+   Open |template| and select |question|.
+
+   .. hackerrank-questions::
+
+The first two directives take paths relative to ``hackerrank_manifest_root``.
+The third lists questions from the corresponding mapping under ``hackerrank_manifest_guide_directory``.
+For example, both ``topics/example.rst`` and ``topics/example-interviewer-guideline.rst`` use ``topics/example-interviewer-guideline.yml`` within that directory.
+Sphinx rereads the document when a referenced declaration changes.
+
 Migrating from selector exports
 -------------------------------
 
