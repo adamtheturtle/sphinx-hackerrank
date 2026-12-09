@@ -2279,12 +2279,8 @@ dependencies = [
     { name = "beautifulsoup4" },
     { name = "docutils" },
     { name = "hackerrank" },
-    { name = "sphinx" },
-]
-
-[package.optional-dependencies]
-manifests = [
     { name = "hackerrank-manifests" },
+    { name = "sphinx" },
 ]
 
 [package.dev-dependencies]
@@ -2296,7 +2292,6 @@ dev = [
     { name = "doc8" },
     { name = "doc8-inline-markup" },
     { name = "doccmd" },
-    { name = "hackerrank-manifests" },
     { name = "import-linter" },
     { name = "interrogate" },
     { name = "mypy" },
@@ -2347,10 +2342,9 @@ requires-dist = [
     { name = "beautifulsoup4", specifier = ">=4.15.0" },
     { name = "docutils", specifier = ">=0.21.2" },
     { name = "hackerrank", specifier = ">=2026.11.10" },
-    { name = "hackerrank-manifests", marker = "extra == 'manifests'", specifier = ">=2026.12.9" },
+    { name = "hackerrank-manifests", specifier = ">=2026.12.9" },
     { name = "sphinx", specifier = ">=9.1.1,<10" },
 ]
-provides-extras = ["manifests"]
 
 [package.metadata.requires-dev]
 dev = [
@@ -2361,7 +2355,6 @@ dev = [
     { name = "doc8", specifier = "==2.0.0" },
     { name = "doc8-inline-markup", specifier = "==2026.11.18.3" },
     { name = "doccmd", specifier = "==2026.9.16.1" },
-    { name = "hackerrank-manifests", specifier = "==2026.12.9" },
     { name = "import-linter", specifier = "==2.17" },
     { name = "interrogate", specifier = "==1.7.0" },
     { name = "mypy", specifier = "==2.4.1" },
