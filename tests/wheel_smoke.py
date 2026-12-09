@@ -45,6 +45,11 @@ def main() -> None:
             check=True,
         )
         _ = shutil.copytree(src=root / "sample/source", dst=temp / "manual")
+        configuration = temp / "manual/conf.py"
+        with configuration.open(mode="a", encoding="utf-8") as conf:
+            _ = conf.write(
+                '\nextensions.append("sphinx_hackerrank.selection")\n'
+            )
         _ = (temp / "manual/topics/wheel-image.svg").write_text(
             data=(
                 '<svg xmlns="http://www.w3.org/2000/svg" '
