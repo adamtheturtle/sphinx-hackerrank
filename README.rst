@@ -95,13 +95,16 @@ Install ``sphinx-hackerrank[manifests]`` to add manifest support to the Sphinx e
 Enable ``"sphinx_hackerrank.manifests"`` to load a typed manifest index for each build.
 Set ``hackerrank_manifest_root`` relative to the Sphinx configuration directory, or leave it as ``"."``.
 Set ``hackerrank_manifest_source_directory`` relative to that root to locate starter and template declarations.
-Set ``hackerrank_manifest_guide_directory`` relative to the same root to include guideline mappings.
-Set ``hackerrank_manifest_validate_guideline_question_ids = True`` to reject duplicate question IDs across those mappings before Sphinx reads any pages.
+Set ``hackerrank_manifest_guide_directory`` relative to the same root to discover ``*-interviewer-guideline.yml`` mappings.
+Set ``hackerrank_manifest_validate_guideline_question_ids = True`` to reject duplicate question IDs across the discovered mappings before Sphinx reads any pages.
 The check is off by default so a directory can contain alternate mappings for the same question.
 
 Inside a directive, call ``sphinx_hackerrank.manifests.manifest_index(env=self.env)`` to read the index.
 The extension prepares it before Sphinx reads documents, including in parallel builds.
 It reads local declarations without contacting HackerRank.
+Use ``read_guideline(env=self.env, path=path)`` from the same module to read one guideline and track changes to its YAML mapping and linked project files.
+Pass a ``Path`` within the configured manifest root, either absolute or relative to that root.
+An explicit lookup can use any YAML filename, such as ``guides/review.yml``, even when ``hackerrank_manifest_guide_directory`` is unset.
 
 Migrating from selector exports
 -------------------------------

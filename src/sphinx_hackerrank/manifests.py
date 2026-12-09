@@ -8,7 +8,11 @@ from pathlib import Path
 from typing import Never, override
 
 from docutils import nodes
-from hackerrank_manifests.guidelines import validate_guideline_question_ids
+from hackerrank_manifests.guidelines import (
+    ResolvedGuideline,
+    resolve_guideline,
+    validate_guideline_question_ids,
+)
 from hackerrank_manifests.inspection import ManifestIndex, inspect_manifests
 from hackerrank_manifests.manifests import inside
 from sphinx.addnodes import pending_xref
@@ -70,7 +74,9 @@ def _load_index(
     )
     if app.config["hackerrank_manifest_validate_guideline_question_ids"]:
         validate_guideline_question_ids(guidelines=index.guidelines)
-    env.get_domain(domainname=_ManifestDomain.name).data["index"] = index
+    data = env.get_domain(domainname=_ManifestDomain.name).data
+    data["index"] = index
+    data["root"] = root
 
 
 def manifest_index(*, env: BuildEnvironment) -> ManifestIndex:
@@ -80,6 +86,30 @@ def manifest_index(*, env: BuildEnvironment) -> ManifestIndex:
     ]
     assert isinstance(index, ManifestIndex)
     return index
+
+
+def read_guideline(*, env: BuildEnvironment, path: Path) -> ResolvedGuideline:
+    """Resolve a guideline and track its YAML dependencies.
+
+    Relative paths start at the configured manifest root.
+    """
+    root: object = env.get_domain(domainname=_ManifestDomain.name).data["root"]
+    assert isinstance(root, Path)
+    candidate = root / path
+    candidate = candidate.parent.resolve() / candidate.name
+    reference = candidate.relative_to(root).as_posix()
+    env.note_dependency(filename=candidate)
+    if not candidate.is_file():
+        raise FileNotFoundError(candidate)
+    guideline = manifest_index(env=env).guidelines.get(reference)
+    if guideline is None:
+        guideline = resolve_guideline(
+            root=root, path=inside(root=root, reference=reference)
+        )
+    for view in guideline.questions:
+        if view.project is not None:
+            env.note_dependency(filename=root / view.project)
+    return guideline
 
 
 def _register_config(*, registrar: ConfigRegistrar) -> None:
@@ -109,7 +139,7 @@ def setup(app: Sphinx, /) -> ExtensionMetadata:
     )
     return {
         "version": "1",
-        "env_version": 1,
+        "env_version": 2,
         "parallel_read_safe": True,
         "parallel_write_safe": True,
     }

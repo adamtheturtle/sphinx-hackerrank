@@ -3,12 +3,15 @@
 from collections.abc import Callable
 from pathlib import Path
 from textwrap import dedent
+from typing import override
 
 import pytest
+from docutils import nodes
 from sphinx.errors import ExtensionError
 from sphinx.testing.util import SphinxTestApp
+from sphinx.util.docutils import SphinxDirective
 
-from sphinx_hackerrank.manifests import manifest_index
+from sphinx_hackerrank.manifests import manifest_index, read_guideline
 from tests.builds import write_sources
 
 
@@ -119,3 +122,115 @@ def test_manifest_index_checks_duplicate_guideline_ids_when_enabled(
             "first-interviewer-guideline.yml",
             "second-interviewer-guideline.yml",
         }
+
+
+@pytest.mark.parametrize(
+    argnames=("filename", "present"),
+    argvalues=[
+        ("map-interviewer-guideline.yml", True),
+        ("review.yml", True),
+        ("review.yml", False),
+    ],
+)
+def test_read_guideline_tracks_linked_yaml(
+    *,
+    make_app: Callable[..., SphinxTestApp],
+    tmp_path: Path,
+    filename: str,
+    present: bool,
+) -> None:
+    """Resolve from the configured root and rebuild after a project
+    edit.
+    """
+    docs = tmp_path / "nested" / "docs"
+    write_sources(
+        source=docs,
+        files={
+            "index.rst": dedent(
+                text=f"""\
+                Index
+                =====
+
+                .. guide-name:: guides/{filename}
+                """
+            )
+        },
+    )
+    guide = tmp_path / "guides" / filename
+    guide.parent.mkdir()
+    if present:
+        _ = guide.write_text(
+            data=dedent(
+                text="""\
+                version: 1
+                question_type: fullstack
+                questions:
+                  - language: python
+                    project: projects/hackerrank-question.yml
+                  - {language: ruby, name: Standalone}
+                """
+            ),
+            encoding="utf-8",
+        )
+    project = tmp_path / "projects" / "hackerrank-question.yml"
+    project.parent.mkdir()
+    _ = project.write_text(
+        data=dedent(
+            text="""\
+            version: 1
+            question_type: fullstack
+            name: Original project
+            problem_statement: Draw a route.
+            recommended_duration: 30
+            """
+        ),
+        encoding="utf-8",
+    )
+
+    class GuideName(SphinxDirective):
+        """Read a project-linked question from a guideline."""
+
+        required_arguments = 1
+
+        @override
+        def run(self) -> list[nodes.Node]:
+            """Insert the question name into the consuming document."""
+            guideline = read_guideline(
+                env=self.env, path=Path(self.arguments[0])
+            )
+            return [nodes.paragraph(text=guideline.questions[0].name)]
+
+    app = make_app(
+        srcdir=docs,
+        exception_on_warning=True,
+        confoverrides={
+            "extensions": ["sphinx_hackerrank.manifests"],
+            "hackerrank_manifest_root": "../..",
+            "hackerrank_manifest_source_directory": "projects",
+            "hackerrank_manifest_guide_directory": "guides",
+        },
+    )
+    app.add_directive(name="guide-name", cls=GuideName)
+    if not present:
+        with pytest.raises(expected_exception=FileNotFoundError) as error:
+            app.build()
+        assert error.value.args == (guide,)
+        return
+
+    app.build()
+    output = Path(app.outdir) / "index.html"
+    assert "Original project" in output.read_text(encoding="utf-8")
+    dependencies = app.env.dependencies["index"]
+    assert {guide.resolve(), project.resolve()} <= {
+        Path(dependency) for dependency in dependencies
+    }
+
+    content = project.read_text(encoding="utf-8")
+    _ = project.write_text(
+        data=content.replace("Original project", "Updated project"),
+        encoding="utf-8",
+    )
+    app.build()
+    html = output.read_text(encoding="utf-8")
+    assert "Updated project" in html
+    assert "Original project" not in html
