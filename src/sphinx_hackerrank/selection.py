@@ -9,11 +9,8 @@ from sphinx.application import Sphinx
 from sphinx.util.docutils import SphinxDirective
 from sphinx.util.typing import ExtensionMetadata
 
-from sphinx_hackerrank.manifests import (
-    _manifest_index,
-    _manifest_root,
-    read_guideline,
-)
+from sphinx_hackerrank._manifest_state import manifest_index, manifest_root
+from sphinx_hackerrank.manifests import read_guideline
 
 
 class _ManifestName(SphinxDirective):
@@ -24,8 +21,8 @@ class _ManifestName(SphinxDirective):
     @override
     def run(self) -> list[nodes.Node]:
         """Resolve the manifest path relative to the configured root."""
-        root = _manifest_root(env=self.env)
-        index = _manifest_index(env=self.env)
+        root = manifest_root(env=self.env)
+        index = manifest_index(env=self.env)
         manifests = (
             index.questions
             if self.name == "hackerrank-question"
