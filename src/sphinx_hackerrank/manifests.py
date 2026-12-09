@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Never, override
 
 from docutils import nodes
+from hackerrank_manifests.guidelines import validate_guideline_question_ids
 from hackerrank_manifests.inspection import ManifestIndex, inspect_manifests
 from hackerrank_manifests.manifests import inside
 from sphinx.addnodes import pending_xref
@@ -62,13 +63,14 @@ def _load_index(
     if guide_directory is not None:
         assert isinstance(guide_directory, str)
         guides = inside(root=root, reference=guide_directory)
-    env.get_domain(domainname=_ManifestDomain.name).data["index"] = (
-        inspect_manifests(
-            root=root,
-            source=inside(root=root, reference=source_directory),
-            guides=guides,
-        )
+    index = inspect_manifests(
+        root=root,
+        source=inside(root=root, reference=source_directory),
+        guides=guides,
     )
+    if app.config["hackerrank_manifest_validate_guideline_question_ids"]:
+        validate_guideline_question_ids(guidelines=index.guidelines)
+    env.get_domain(domainname=_ManifestDomain.name).data["index"] = index
 
 
 def manifest_index(*, env: BuildEnvironment) -> ManifestIndex:
@@ -81,13 +83,20 @@ def manifest_index(*, env: BuildEnvironment) -> ManifestIndex:
 
 
 def _register_config(*, registrar: ConfigRegistrar) -> None:
-    """Register the paths to the manifest declarations."""
+    """Register the manifest paths and validation settings."""
     registrar.add_config_value("hackerrank_manifest_root", ".", "env", str)
     registrar.add_config_value(
         "hackerrank_manifest_source_directory", ".", "env", str
     )
     registrar.add_config_value(
         "hackerrank_manifest_guide_directory", None, "env", (str, type(None))
+    )
+    validate_guideline_ids_default = False
+    registrar.add_config_value(
+        "hackerrank_manifest_validate_guideline_question_ids",
+        validate_guideline_ids_default,
+        "env",
+        bool,
     )
 
 

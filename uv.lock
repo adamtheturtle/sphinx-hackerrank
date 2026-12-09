@@ -827,7 +827,7 @@ wheels = [
 
 [[package]]
 name = "hackerrank-manifests"
-version = "2026.12.7.1"
+version = "2026.12.9"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "hackerrank" },
@@ -835,9 +835,9 @@ dependencies = [
     { name = "pydantic" },
     { name = "ruamel-yaml" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/74/45/a3f4dc94c3eff21a0a9e8e9c031161f537ca0ccff747044fd4e6b55faaeb/hackerrank_manifests-2026.12.7.1.tar.gz", hash = "sha256:9588a2eedfa60f6e788799b1f72159a1ce8d38a2b2f344d0bd06b3b8692fc092", size = 90536, upload-time = "2026-12-07T11:56:19.848Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b0/bd/437198984ede5f794daedfc7595fb0ab33440f77805b0a700ab997fa2aed/hackerrank_manifests-2026.12.9.tar.gz", hash = "sha256:891acb7d30be02b9afac553edce6ed3031603073f7190eee564d7601b1d2ccb5", size = 128684, upload-time = "2026-12-09T13:06:49.769Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f6/44/3a9f881bb3a0212c53a93639cd936884e1eb1ef8198cee1103886b9b80dc/hackerrank_manifests-2026.12.7.1-py3-none-any.whl", hash = "sha256:6f171dca9fec2372a24fa23cc068a208c8578aa640ca7e1e511eb28916222d79", size = 33551, upload-time = "2026-12-07T11:56:18.764Z" },
+    { url = "https://files.pythonhosted.org/packages/fb/af/d2197919e7c937d47a73aceaffcef3d5ddca99daf9875d76f05f76e33c13/hackerrank_manifests-2026.12.9-py3-none-any.whl", hash = "sha256:ddd0bd5ba5fc3e05635d66dde88ab6fef7c4a2e2831b5088f6388631f3041772", size = 35965, upload-time = "2026-12-09T13:06:48.528Z" },
 ]
 
 [[package]]
@@ -2337,7 +2337,7 @@ requires-dist = [
     { name = "beautifulsoup4", specifier = ">=4.15.0" },
     { name = "docutils", specifier = ">=0.21.2" },
     { name = "hackerrank", specifier = ">=2026.11.10" },
-    { name = "hackerrank-manifests", marker = "extra == 'manifests'", specifier = ">=2026.12.7" },
+    { name = "hackerrank-manifests", marker = "extra == 'manifests'", specifier = ">=2026.12.9" },
     { name = "sphinx", specifier = ">=9.1.1,<10" },
 ]
 provides-extras = ["manifests"]
@@ -2351,7 +2351,7 @@ dev = [
     { name = "doc8", specifier = "==2.0.0" },
     { name = "doc8-inline-markup", specifier = "==2026.11.18.3" },
     { name = "doccmd", specifier = "==2026.9.16.1" },
-    { name = "hackerrank-manifests", specifier = "==2026.12.7.1" },
+    { name = "hackerrank-manifests", specifier = "==2026.12.9" },
     { name = "import-linter", specifier = "==2.17" },
     { name = "interrogate", specifier = "==1.7.0" },
     { name = "mypy", specifier = "==2.4.1" },
