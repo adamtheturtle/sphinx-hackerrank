@@ -31,7 +31,9 @@ def _is_json_array(value: object, /) -> TypeIs[list[object]]:
 
 
 def test_template_results_file_preserves_wire_data(*, tmp_path: Path) -> None:
-    """Build results through the default SDK transport without type loss."""
+    """Build results through the default SDK transport without type
+    loss.
+    """
     base = "https://www.hackerrank.com/x/api/v3/interview_templates"
     templates = [
         {"id": "101", "name": "First", "questions": [201]},
