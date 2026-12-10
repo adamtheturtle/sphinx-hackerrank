@@ -167,3 +167,49 @@ def test_selection_requires_mapped_questions(
     )
     with pytest.raises(expected_exception=SphinxWarning, match=match):
         app.build()
+
+
+def test_template_checks_recorded_questions_on_rebuild(
+    *, make_app: Callable[..., SphinxTestApp], tmp_path: Path
+) -> None:
+    """Changing the ID of a template member invalidates the guide."""
+    config = _selection_project(root=tmp_path, docname="index")
+    config["hackerrank_manifest_validate_template_questions"] = True
+    root = tmp_path / "content"
+    template = root / "questions/hackerrank-interview-template.yml"
+    _ = template.write_text(
+        data="version: 1\nname: Coding interview\nquestions:\n"
+        "  - guideline: guides/index-interviewer-guideline.yml\n"
+        "    languages: [first]\n"
+        "  - question_id: '99'\n"
+        "  - project: template-member/hackerrank-question.yml\n",
+        encoding="utf-8",
+    )
+    mapping = root / "guides/index-interviewer-guideline.yml"
+    _ = mapping.write_text(
+        data=mapping.read_text(encoding="utf-8").replace(
+            "name: Read a map}", "name: Read a map, question_id: '13'}"
+        ),
+        encoding="utf-8",
+    )
+    project = root / "starter/hackerrank-question.yml"
+    project_data = project.read_text(encoding="utf-8") + "question_id: '14'\n"
+    _ = project.write_text(data=project_data, encoding="utf-8")
+    template_member = root / "template-member/hackerrank-question.yml"
+    template_member.parent.mkdir()
+    _ = template_member.write_text(data=project_data, encoding="utf-8")
+    app = make_app(
+        srcdir=tmp_path / "docs" / "source",
+        buildername="html",
+        exception_on_warning=True,
+        confoverrides=config,
+    )
+    app.build()
+    _ = template_member.write_text(
+        data=project_data.replace("'14'", "'15'"), encoding="utf-8"
+    )
+    with pytest.raises(
+        expected_exception=SphinxWarning,
+        match=r"omits declared question IDs: Trace a route",
+    ):
+        app.build()
