@@ -2383,7 +2383,7 @@ dev = [
     { name = "shfmt-py", specifier = "==4.2.0" },
     { name = "snapper-fmt", specifier = "==0.11.10" },
     { name = "sphinx-lint", specifier = "==1.0.2" },
-    { name = "sphinx-section-include", specifier = "==2026.11.2.5" },
+    { name = "sphinx-section-include", specifier = "==2026.12.9" },
     { name = "sphinx-toolbox", specifier = "==4.4.0" },
     { name = "strict-kwargs", specifier = "==2026.12.7.post4" },
     { name = "towncrier", specifier = "==26.9.0" },
@@ -2448,15 +2448,15 @@ wheels = [
 
 [[package]]
 name = "sphinx-section-include"
-version = "2026.11.2.5"
+version = "2026.12.9"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "docutils" },
     { name = "sphinx" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/0e/83/7281695c91824ecf083941412a6cbc00b5ff5065b9727bc3d90b145fec80/sphinx_section_include-2026.11.2.5.tar.gz", hash = "sha256:a6fcc8e33dde4f38d00bd4203b9cad42a173d93917a0766e0a34b2689e5de27a", size = 167393, upload-time = "2026-11-02T21:30:09.17Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/0d/fd/651c1c908317e027e32132821f12accc73e9a01b8a587cd5c90444bc6656/sphinx_section_include-2026.12.9.tar.gz", hash = "sha256:b86ab239e00d9cbf40738e33331480eb98f2ac467d3900a915a584924e867e27", size = 214793, upload-time = "2026-12-09T13:09:12.959Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/8f/74/4a83a6d161e111ebd8a0a6287638feba5d84a841706c67994f9b1037674f/sphinx_section_include-2026.11.2.5-py3-none-any.whl", hash = "sha256:dd8db3b9488f22a987f5a03f20b2598c3a5dc4bd4da39920e20e27800deabdae", size = 12270, upload-time = "2026-11-02T21:30:07.93Z" },
+    { url = "https://files.pythonhosted.org/packages/9f/98/224d2a5307d3f4881782fb342c5d0c2c4fc8da2c646922102ed6ba0f5741/sphinx_section_include-2026.12.9-py3-none-any.whl", hash = "sha256:b61738bf2e53fa7eb6e596a69f7f71b5e9a614ae8bdd5a6ec01a10777de87e80", size = 13358, upload-time = "2026-12-09T13:09:11.725Z" },
 ]
 
 [[package]]
