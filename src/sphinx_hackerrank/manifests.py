@@ -14,6 +14,7 @@ from hackerrank_manifests.manifests import inside
 from sphinx.application import Sphinx
 from sphinx.environment import BuildEnvironment
 from sphinx.util.typing import ExtensionMetadata
+from trycast import checkcast
 
 from sphinx_hackerrank import _manifest_state
 from sphinx_hackerrank._config import ConfigRegistrar
@@ -23,17 +24,17 @@ def _load_index(
     app: Sphinx, env: BuildEnvironment, _docnames: list[str], /
 ) -> None:
     """Load the declarations before Sphinx starts reading documents."""
-    root_directory: object = app.config["hackerrank_manifest_root"]
-    source_directory: object = app.config[
+    raw_root_directory: object = app.config["hackerrank_manifest_root"]
+    root_directory = checkcast(str, raw_root_directory)
+    raw_source_directory: object = app.config[
         "hackerrank_manifest_source_directory"
     ]
+    source_directory = checkcast(str, raw_source_directory)
     guide_directory: object = app.config["hackerrank_manifest_guide_directory"]
-    assert isinstance(root_directory, str)
-    assert isinstance(source_directory, str)
     root = (Path(app.confdir) / root_directory).resolve()
     guides = None
     if guide_directory is not None:
-        assert isinstance(guide_directory, str)
+        guide_directory = checkcast(str, guide_directory)
         guides = inside(root=root, reference=guide_directory)
     index = inspect_manifests(
         root=root,

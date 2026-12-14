@@ -6,6 +6,7 @@ from pathlib import Path
 from sphinx.application import Sphinx
 from sphinx.config import Config
 from sphinx.util.typing import ExtensionMetadata
+from trycast import checkcast
 
 from sphinx_hackerrank._config import ConfigRegistrar
 from sphinx_hackerrank.builder import HackerRankBuilder
@@ -13,7 +14,6 @@ from sphinx_hackerrank.exports import (
     GuidelineExportDirective,
     GuidelineExportNode,
     HackerRankDomain,
-    is_metadata_sequence,
     native_export_containers,
 )
 from sphinx_hackerrank.writer import depart_export, visit_export
@@ -25,8 +25,10 @@ __version__: str = version(distribution_name="sphinx-hackerrank")
 
 def _add_static_path(_app: Sphinx, config: Config, /) -> None:
     """Make the guideline assets available to themed HTML pages."""
-    static_paths: object = config["html_static_path"]
-    assert is_metadata_sequence(static_paths)
+    raw_static_paths: object = config["html_static_path"]
+    static_paths = checkcast(
+        list[object] | tuple[object, ...], raw_static_paths
+    )
     config["html_static_path"] = [
         *static_paths,
         str(object=Path(__file__).parent / "static"),

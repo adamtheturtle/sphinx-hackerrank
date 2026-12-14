@@ -3,6 +3,7 @@
 from docutils import nodes
 from sphinx.builders import Builder
 from sphinx.writers.html5 import HTML5Translator
+from trycast import checkcast
 
 from sphinx_hackerrank.exports import GuidelineExportNode
 
@@ -25,8 +26,9 @@ def render_export(
     *, builder: Builder, document: nodes.document, node: GuidelineExportNode
 ) -> str:
     """Visit only the export, preserving its original document context."""
-    translator = builder.create_translator(document, builder)
-    assert isinstance(translator, HTML5Translator)
+    translator = checkcast(
+        HTML5Translator, builder.create_translator(document, builder)
+    )
     parent = node.parent
     while parent is not None:
         if isinstance(parent, nodes.section):

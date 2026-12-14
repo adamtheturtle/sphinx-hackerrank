@@ -11,6 +11,7 @@ from sphinx.addnodes import pending_xref
 from sphinx.builders import Builder
 from sphinx.domains import Domain
 from sphinx.environment import BuildEnvironment
+from trycast import checkcast
 
 
 class ManifestDomain(Domain):
@@ -41,15 +42,16 @@ class ManifestDomain(Domain):
 
 def manifest_index(*, env: BuildEnvironment) -> ManifestIndex:
     """Return the manifest index for the current build."""
-    index: object = env.get_domain(domainname=ManifestDomain.name).data[
+    value: object = env.get_domain(domainname=ManifestDomain.name).data[
         "index"
     ]
-    assert isinstance(index, ManifestIndex)
-    return index
+    return checkcast(
+        ManifestIndex,
+        value,
+    )
 
 
 def manifest_root(*, env: BuildEnvironment) -> Path:
     """Return the resolved manifest root for the current build."""
-    root: object = env.get_domain(domainname=ManifestDomain.name).data["root"]
-    assert isinstance(root, Path)
-    return root
+    value: object = env.get_domain(domainname=ManifestDomain.name).data["root"]
+    return checkcast(Path, value)

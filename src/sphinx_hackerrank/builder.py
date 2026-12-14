@@ -18,6 +18,7 @@ from sphinx.util.inspect import object_description
 from sphinx.util.osutil import relative_uri
 from sphinx.writers.html import HTMLWriter
 from sphinx.writers.html5 import HTML5Translator
+from trycast import checkcast
 
 from sphinx_hackerrank.exports import (
     Export,
@@ -76,8 +77,8 @@ class HackerRankBuilder(Builder):
         self.dlpath = ""
         self.secnumbers: dict[str, tuple[int, ...]] = {}
         self.fignumbers: dict[str, dict[str, tuple[int, ...]]] = {}
-        pygments_style: object = self.config["pygments_style"]
-        assert isinstance(pygments_style, (str, type(None)))
+        raw_pygments_style: object = self.config["pygments_style"]
+        pygments_style = checkcast(str | None, raw_pygments_style)
         self.highlighter = PygmentsBridge(
             dest="html",
             stylename=pygments_style
@@ -210,12 +211,12 @@ class HackerRankBuilder(Builder):
         """Write a node captured by Sphinx's native HTML translator."""
         output_path = Path(self.outdir) / export.output_path
         output_path.parent.mkdir(parents=True, exist_ok=True)
-        source_url: object = self.config["hackerrank_source_url"]
-        source_suffix: object = self.config["hackerrank_source_suffix"]
-        source_anchors: object = self.config["hackerrank_source_anchors"]
-        assert isinstance(source_url, (str, type(None)))
-        assert isinstance(source_suffix, str)
-        assert isinstance(source_anchors, bool)
+        raw_source_url: object = self.config["hackerrank_source_url"]
+        source_url = checkcast(str | None, raw_source_url)
+        raw_source_suffix: object = self.config["hackerrank_source_suffix"]
+        source_suffix = checkcast(str, raw_source_suffix)
+        raw_source_anchors: object = self.config["hackerrank_source_anchors"]
+        source_anchors = checkcast(bool, raw_source_anchors)
         _ = output_path.write_text(
             data=render_fragment(
                 html=html,
