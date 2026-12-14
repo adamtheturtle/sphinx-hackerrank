@@ -1,10 +1,10 @@
 """Structured export boundaries and their persistent Sphinx inventory."""
 
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Callable, Mapping
 from collections.abc import Set as AbstractSet
 from dataclasses import dataclass
 from pathlib import PurePosixPath
-from typing import Any, ClassVar, Never, TypeGuard, override
+from typing import Any, ClassVar, Never, override
 
 from docutils import nodes
 from sphinx.addnodes import pending_xref
@@ -13,6 +13,7 @@ from sphinx.builders import Builder
 from sphinx.domains import Domain
 from sphinx.environment import BuildEnvironment
 from sphinx.util.docutils import SphinxDirective
+from trycast import checkcast
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -39,11 +40,6 @@ class Export:
         if path.suffix != ".html":
             message = "Export destination must be an HTML file"
             raise ValueError(message)
-
-
-def is_metadata_sequence(value: object, /) -> TypeGuard[Sequence[object]]:
-    """Check for a Docutils or Sphinx list of metadata values."""
-    return isinstance(value, (list, tuple))
 
 
 class GuidelineExportNode(nodes.container):
@@ -78,10 +74,10 @@ class GuidelineExportNode(nodes.container):
     @property
     def export(self) -> Export:
         """Read the metadata retained by Docutils copies and pickles."""
-        output_path: object = self["output_path"]
-        name: object = self["name"]
-        assert isinstance(output_path, str)
-        assert isinstance(name, str)
+        raw_output_path: object = self["output_path"]
+        output_path = checkcast(str, raw_output_path)
+        raw_name: object = self["name"]
+        name = checkcast(str, raw_name)
         return Export(output_path=output_path, name=name)
 
 
@@ -101,8 +97,8 @@ class GuidelineExportDirective(SphinxDirective):
         """
         self.assert_has_content()
         try:
-            name_option: object = self.options.get("name", "")
-            assert isinstance(name_option, str)
+            raw_name_option: object = self.options.get("name", "")
+            name_option = checkcast(str, raw_name_option)
             node = GuidelineExportNode(
                 output_path=self.arguments[0],
                 name=name_option,
@@ -130,9 +126,8 @@ class HackerRankDomain(Domain):
     @property
     def exports(self) -> dict[str, list[Export]]:
         """Return the inventory stored in Sphinx's environment."""
-        exports: object = self.data["exports"]
-        assert isinstance(exports, ExportInventory)
-        return exports
+        value: object = self.data["exports"]
+        return checkcast(ExportInventory, value)
 
     @override
     def clear_doc(self, docname: str) -> None:
@@ -157,8 +152,7 @@ class HackerRankDomain(Domain):
         otherdata: Mapping[str, object],
     ) -> None:
         """Merge inventory entries owned by parallel Sphinx readers."""
-        other = otherdata["exports"]
-        assert isinstance(other, ExportInventory)
+        other = checkcast(ExportInventory, otherdata["exports"])
         self.exports.update(
             (docname, other[docname])
             for docname in docnames
@@ -205,8 +199,9 @@ class HackerRankDomain(Domain):
 
 def export_inventory(*, env: BuildEnvironment) -> dict[str, list[Export]]:
     """Read the extension's registered Sphinx domain."""
-    domain = env.get_domain(domainname="hackerrank")
-    assert isinstance(domain, HackerRankDomain)
+    domain = checkcast(
+        HackerRankDomain, env.get_domain(domainname="hackerrank")
+    )
     return domain.exports
 
 
@@ -224,8 +219,7 @@ def native_export_containers(
         container.line = node.line
         container.extend(item=node.children)
         node.replace_self(new=container)
-        identifiers: object = container["ids"]
-        assert is_metadata_sequence(identifiers)
+        raw_identifiers: object = container["ids"]
+        identifiers = checkcast(list[str] | tuple[str, ...], raw_identifiers)
         for identifier in identifiers:
-            assert isinstance(identifier, str)
             doctree.ids[identifier] = container

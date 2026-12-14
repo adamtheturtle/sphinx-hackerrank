@@ -2286,6 +2286,7 @@ dependencies = [
     { name = "docutils" },
     { name = "hackerrank-manifests" },
     { name = "sphinx" },
+    { name = "trycast" },
 ]
 
 [package.dev-dependencies]
@@ -2326,6 +2327,7 @@ dev = [
     { name = "sphinx-toolbox" },
     { name = "strict-kwargs" },
     { name = "towncrier" },
+    { name = "trycast" },
     { name = "ty" },
     { name = "types-docutils" },
     { name = "vale" },
@@ -2347,6 +2349,7 @@ requires-dist = [
     { name = "docutils", specifier = ">=0.21.2" },
     { name = "hackerrank-manifests", specifier = ">=2026.12.9.2" },
     { name = "sphinx", specifier = ">=9.1.1,<10" },
+    { name = "trycast", specifier = ">=2.0.0" },
 ]
 
 [package.metadata.requires-dev]
@@ -2387,6 +2390,7 @@ dev = [
     { name = "sphinx-toolbox", specifier = "==4.4.0" },
     { name = "strict-kwargs", specifier = "==2026.12.7.post4" },
     { name = "towncrier", specifier = "==26.9.0" },
+    { name = "trycast", specifier = "==2.0.0" },
     { name = "ty", specifier = "==1.4.0" },
     { name = "types-docutils", specifier = "==0.23.0.20261122" },
     { name = "vale", specifier = "==3.29.0.0" },
@@ -2732,6 +2736,15 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/ee/9f/c5201d42a484c061e528825fc8e2d565f5abd50a4ced6fb7d29c4ec99b2b/truststore-0.10.5.tar.gz", hash = "sha256:30d36967ccaded5cbb38d602c433f53600036c79d502f4533a49b60a03bbefcd", size = 28091, upload-time = "2026-10-12T22:27:31.808Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/51/e9/3a7820be2bb0fe53b6bc9c3be26d3d1158004e4c3ab953aa6840b955b1e9/truststore-0.10.5-py3-none-any.whl", hash = "sha256:9aaaedaefaf06d8b206278cf8b5012bc897f485a874503501e12d776df78951c", size = 19017, upload-time = "2026-10-12T22:27:30.377Z" },
+]
+
+[[package]]
+name = "trycast"
+version = "2.0.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/eb/a0/7acf19b26672d2c5b855da7fe243a3f8f0beffa38105a173cc91427e2a1d/trycast-2.0.0.tar.gz", hash = "sha256:9a2833490f6e71855b663a37bc013df956c97d2d08660dd27da706f2416fad9e", size = 24976, upload-time = "2026-10-21T01:20:25.209Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/dc/d7/71dfe94fc933d25fa5cbcafb95ef8061ac7ee2e6418a09b5f5d0090f809e/trycast-2.0.0-py3-none-any.whl", hash = "sha256:55fcbffdf7fc47cd18212a856ddabbea6826eb424edd90ea29ef08c5937d2cf7", size = 18596, upload-time = "2026-10-21T01:20:26.314Z" },
 ]
 
 [[package]]
