@@ -810,7 +810,7 @@ wheels = [
 
 [[package]]
 name = "hackerrank"
-version = "2026.12.12"
+version = "2026.12.14"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "beartype" },
@@ -822,14 +822,14 @@ dependencies = [
     { name = "ruamel-yaml" },
     { name = "tenacity" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/e2/a4/83f93210c87abaff33cd472a3c6b4eaad100f595d3b213148b48b544eb19/hackerrank-2026.12.12.tar.gz", hash = "sha256:8bd399b55000fbc37978a75bfc7ea82744246a421ac80febfbc0cc0d47db5353", size = 259782, upload-time = "2026-12-12T21:20:43.023Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/74/d6/183c668f2bf3921a3952ccbb271894188e1e7be58077a60107372a4fd4e7/hackerrank-2026.12.14.tar.gz", hash = "sha256:20eabbb8150cf701b7052532a2f92e68670a3c327769f9900ccc4fdb4c851acd", size = 261122, upload-time = "2026-12-14T14:12:13.157Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/48/3a/250ed313a32b7755ad9dc888f6f9ccd5a1c5513db64bfe4bcfacf6f9c577/hackerrank-2026.12.12-py3-none-any.whl", hash = "sha256:d0e1fad274f45c3fbc243d89ba9b8853be2d847fdde3bc2a1d000f963d0d4ee8", size = 106339, upload-time = "2026-12-12T21:20:41.742Z" },
+    { url = "https://files.pythonhosted.org/packages/ac/2e/dcb37393ba66904a3b1ab7896faf94df729e0b4b7694dc3d831ed0b967a4/hackerrank-2026.12.14-py3-none-any.whl", hash = "sha256:f205f7955f7eacec7e9789e0579ed2b9f7fe43b60745bca287287b294938fc9f", size = 107129, upload-time = "2026-12-14T14:12:11.724Z" },
 ]
 
 [[package]]
 name = "hackerrank-manifests"
-version = "2026.12.9.5"
+version = "2026.12.14"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
@@ -838,9 +838,9 @@ dependencies = [
     { name = "pydantic" },
     { name = "ruamel-yaml" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ce/7e/18f08e4947487f62b9dfac4ef1db63b00394fa95e83ba9974fd784e75eaf/hackerrank_manifests-2026.12.9.5.tar.gz", hash = "sha256:27a08083a516f4174903f9a3aae70730a48324c4334e67b3c7ab8d2739848a08", size = 139706, upload-time = "2026-12-09T23:52:35.924Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/60/c3/baf0415ac8242e517fbbc44932f19cb4ce07408aae4839ca9dac3de6953b/hackerrank_manifests-2026.12.14.tar.gz", hash = "sha256:780ac895f6e92a5931523ce301f3b5e5f710d6d6d0e83e5bb18741d3eceb3c95", size = 141404, upload-time = "2026-12-14T14:14:54.933Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f2/42/23f7b6e35ebf335f1ba677a9973867d39b9133a84d97cb9e79ec418aa838/hackerrank_manifests-2026.12.9.5-py3-none-any.whl", hash = "sha256:479573ac21f6872eaf700166080c7772a61b4bce726956b9dd2fb0592f69b944", size = 37962, upload-time = "2026-12-09T23:52:34.867Z" },
+    { url = "https://files.pythonhosted.org/packages/77/c5/fc3f2076810a2a6d2cf0ac5c97a171598e09b33936b6d5763ca81b737cb4/hackerrank_manifests-2026.12.14-py3-none-any.whl", hash = "sha256:a13efde706f07981c80fc805b8af79bf19c8177b82f2d61619b5cac5e31329da", size = 38500, upload-time = "2026-12-14T14:14:53.765Z" },
 ]
 
 [[package]]
