@@ -828,7 +828,7 @@ wheels = [
 
 [[package]]
 name = "hackerrank-manifests"
-version = "2026.12.9.5"
+version = "2026.12.14"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
@@ -837,9 +837,9 @@ dependencies = [
     { name = "pydantic" },
     { name = "ruamel-yaml" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ce/7e/18f08e4947487f62b9dfac4ef1db63b00394fa95e83ba9974fd784e75eaf/hackerrank_manifests-2026.12.9.5.tar.gz", hash = "sha256:27a08083a516f4174903f9a3aae70730a48324c4334e67b3c7ab8d2739848a08", size = 139706, upload-time = "2026-12-09T23:52:35.924Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/60/c3/baf0415ac8242e517fbbc44932f19cb4ce07408aae4839ca9dac3de6953b/hackerrank_manifests-2026.12.14.tar.gz", hash = "sha256:780ac895f6e92a5931523ce301f3b5e5f710d6d6d0e83e5bb18741d3eceb3c95", size = 141404, upload-time = "2026-12-14T14:14:54.933Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f2/42/23f7b6e35ebf335f1ba677a9973867d39b9133a84d97cb9e79ec418aa838/hackerrank_manifests-2026.12.9.5-py3-none-any.whl", hash = "sha256:479573ac21f6872eaf700166080c7772a61b4bce726956b9dd2fb0592f69b944", size = 37962, upload-time = "2026-12-09T23:52:34.867Z" },
+    { url = "https://files.pythonhosted.org/packages/77/c5/fc3f2076810a2a6d2cf0ac5c97a171598e09b33936b6d5763ca81b737cb4/hackerrank_manifests-2026.12.14-py3-none-any.whl", hash = "sha256:a13efde706f07981c80fc805b8af79bf19c8177b82f2d61619b5cac5e31329da", size = 38500, upload-time = "2026-12-14T14:14:53.765Z" },
 ]
 
 [[package]]
